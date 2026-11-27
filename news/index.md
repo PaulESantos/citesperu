@@ -2,6 +2,8 @@
 
 ## citesperu 0.1.0
 
+CRAN release: 2026-10-08
+
 - **Alineación con el ecosistema `perufauna` (Tidyverse Style):**
   - Se añadieron alias canónicos con prefijo de dominio `cites_*`:
     - [`cites_classify_spnames()`](https://paulesantos.github.io/citesperu/reference/cites_classify_names.md):
