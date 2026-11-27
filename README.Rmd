@@ -11,6 +11,8 @@ output: github_document
 [![R-CMD-check](https://github.com/PaulESantos/citesperu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/PaulESantos/citesperu/actions/workflows/R-CMD-check.yaml)
 [![Development status](https://img.shields.io/badge/development-active-355E3B.svg)](https://github.com/PaulESantos/citesperu)
 [![Codecov test coverage](https://codecov.io/gh/PaulESantos/citesperu/graph/badge.svg)](https://app.codecov.io/gh/PaulESantos/citesperu)
+[![](http://cranlogs.r-pkg.org/badges/grand-total/citesperu?color=green)](https://cran.r-project.org/package=citesperu)
+[![](http://cranlogs.r-pkg.org/badges/last-week/citesperu?color=green)](https://cran.r-project.org/package=citesperu)
 <!-- badges: end -->
 
 **citesperu** es un paquete de R para consultar, estructurar y contrastar de manera reproducible los listados oficiales de fauna y flora silvestres del Perú incluidas en los Apéndices de la **Convención sobre el Comercio Internacional de Especies Amenazadas de Fauna y Flora Silvestres (CITES)**, publicados por el **Ministerio del Ambiente (MINAM)** como Autoridad Científica CITES del país.

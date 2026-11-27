@@ -12,6 +12,8 @@ stable](https://img.shields.io/badge/lifecycle-stable-green.svg)](https://lifecy
 status](https://img.shields.io/badge/development-active-355E3B.svg)](https://github.com/PaulESantos/citesperu)
 [![Codecov test
 coverage](https://codecov.io/gh/PaulESantos/citesperu/graph/badge.svg)](https://app.codecov.io/gh/PaulESantos/citesperu)
+[![](http://cranlogs.r-pkg.org/badges/grand-total/citesperu?color=green)](https://cran.r-project.org/package=citesperu)
+[![](http://cranlogs.r-pkg.org/badges/last-week/citesperu?color=green)](https://cran.r-project.org/package=citesperu)
 <!-- badges: end -->
 
 **citesperu** es un paquete de R para consultar, estructurar y
