@@ -34,10 +34,10 @@ El paquete **`citesperu`** provee un motor de concordancia taxonómica (`cites_m
 
 ## 2. Arquitectura del Backbone Taxonómico Unificado
 
-En lugar de consultar archivos tabulares dispersos en tiempo de ejecución, `citesperu` cuenta con un **backbone taxonómico interno pre-indexado** (`cites_backbone`) integrado en el paquete. Para `edition = "latest"`, el motor consulta la combinación de fauna 2023 y flora 2018; las demás ediciones cambian el subconjunto de referencia, no el orden del pipeline.
+En lugar de consultar archivos tabulares dispersos en tiempo de ejecución, `citesperu` cuenta con un **backbone taxonómico interno pre-indexado** (`cites_backbone`) integrado en el paquete. Para `edition = "latest"`, el motor consulta la combinación de fauna 2026 y flora 2018; las demás ediciones cambian el subconjunto de referencia, no el orden del pipeline.
 
-* **Volumen y versiones:** Más de 8,500 registros taxonómicos que preservan fauna 2018, 2019 y 2023, además de flora 2018; cada coincidencia devuelve edición y referencia de origen.
-* **Fauna:** Articula las ediciones de 2018 (496 spp. oficiales), 2019 (523 registros con ámbito ecológico) y 2023 (568 especies con las enmiendas CoP19 Panamá).
+* **Volumen y versiones:** 10,301 registros taxonómicos que preservan fauna 2018, 2019, 2023 y 2026, además de flora 2018; cada coincidencia devuelve edición y referencia de origen.
+* **Fauna:** Articula las ediciones de 2018 (496 spp. oficiales), 2019 (523 registros con ámbito ecológico) 2023 (568 especies con las enmiendas CoP19 Panamá) y 2026 (577 especies).
 * **Flora:** Articula el catálogo botánico oficial 2018 (2,506 taxa en 9 familias, incluyendo Orchidaceae con 2,215 taxa y Cactaceae con 186 taxa tratadas según el estándar de Hunt 2016).
 * **Metadatos asociados:** Cada coincidencia recupera el Apéndice CITES y los metadatos taxonómicos y de conservación disponibles en el registro de origen.
 

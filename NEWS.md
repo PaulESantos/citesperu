@@ -1,3 +1,15 @@
+# citesperu 0.2.0
+
+* Incorpora `cites_fauna_peru_2026`: 577 especies y 17 variables del listado
+  MINAM 2026 (55 Ap. I, 507 Ap. II y 15 Ap. III).
+* `edition = "latest"` consulta fauna 2026 y flora 2018. Se añade
+  `edition = "2026"` a `cites_match()` e `is_cites()` y sus alias; se conservan
+  las ediciones históricas 2018, 2019 y 2023.
+* Regenera el backbone con nombres aceptados, sinónimos y procedencia de 2026.
+* Incluye el Excel fuente sin modificaciones y scripts de importación y
+  reconstrucción, con validación por clase y apéndice contra la hoja Resumen.
+* Actualiza ayuda, README, viñetas y referencia del sitio.
+
 # citesperu 0.1.0
 
 * **Alineación con el ecosistema `perufauna` (Tidyverse Style):**

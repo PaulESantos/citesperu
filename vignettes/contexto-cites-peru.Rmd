@@ -127,6 +127,7 @@ La documentación botánica oficial se apoya en colecciones de herbarios físico
 | `cites_fauna_peru_2018` | Compendio 2018 | 496 spp. (+16 Ap. III) | CoP17 Johannesburgo |
 | `cites_fauna_peru_2019` | Versión v.2019-01 | 523 registros | Incorporación de ámbitos ecológicos |
 | `cites_fauna_peru_2023` | Actualización 2023 | 568 especies | Decisiones CoP19 Panamá y delimitación sectorial |
+| `cites_fauna_peru_2026` | [Actualización 2026](https://www.gob.pe/institucion/minam/informes-publicaciones/8881590-listado-de-fauna-cites-peru-2026) | 577 especies | 55 Ap. I, 507 Ap. II y 15 Ap. III; referencia predeterminada de fauna |
 | `cites_flora_peru_2018` | Catálogo Flora 2018 | 2506 taxa | Tratamiento Cactaceae (Hunt 2016) |
 | `codigos_departamentos_pe` | Referencia técnica | 24 departamentos | Lamas & Encarnación (1976) e INEI |
 

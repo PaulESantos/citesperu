@@ -1,5 +1,19 @@
 # Fuentes y procedencia
 
+## Actualización incorporada: fauna 2026
+
+Revisión: 2026-12-01. Se incorporó el archivo local del
+[Listado de Fauna CITES Perú 2026](https://www.gob.pe/institucion/minam/informes-publicaciones/8881590-listado-de-fauna-cites-peru-2026): 577 especies, 17 variables,
+55 registros en Apéndice I, 507 en II y 15 en III. Los conteos se comprobaron
+contra la hoja Resumen. La cita interna de Anexos identifica MINAM (2026).
+La ficha web no pudo abrirse durante esta revisión. Véanse el checksum,
+las transformaciones y la reproducción en [data-raw/README.md](../data-raw/README.md).
+Esta es la edición de fauna predeterminada del paquete; flora permanece en 2018.
+
+## Revisión histórica inicial (septiembre de 2026)
+
+Las notas siguientes describen la investigación inicial, anterior a la importación:
+
 Revisión: 2026-09-15. Responsable del paquete: Paul E. Santos Andrade.
 
 El [compendio del MINAM](https://www.gob.pe/institucion/minam/colecciones/609-listados-de-especies-de-fauna-y-flora-cites-peru)

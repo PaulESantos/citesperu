@@ -6,6 +6,10 @@
 .quarto
 *.tar.gz
 README.html
-data-raw
+data-raw/*
+!data-raw/README.md
+!data-raw/02_crear_backbone_cites.R
+!data-raw/03_preparar_fauna_2026.R
+!data-raw/8881590-listado-fauna-cites-peru-2026.xlsx
 docs
 Fauna_CITES_Peru_2018.rds

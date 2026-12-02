@@ -5,7 +5,7 @@
 #' Obtener y filtrar el backbone CITES según reino y edición
 #' @noRd
 .get_backbone <- function(taxon = c("all", "fauna", "flora"),
-                          edition = c("latest", "all", "2023", "2019", "2018")) {
+                          edition = c("latest", "all", "2026", "2023", "2019", "2018")) {
   taxon <- match.arg(taxon)
   edition <- match.arg(edition)
 
@@ -16,8 +16,8 @@
   }
 
   if (edition == "latest") {
-    # Fauna 2023 + Flora 2018
-    bb <- bb[(bb$taxon == "fauna" & bb$edition == "2023") |
+    # Fauna 2026 + Flora 2018
+    bb <- bb[(bb$taxon == "fauna" & bb$edition == "2026") |
              (bb$taxon == "flora" & bb$edition == "2018"), , drop = FALSE]
   } else if (edition != "all") {
     bb <- bb[bb$edition == edition, , drop = FALSE]

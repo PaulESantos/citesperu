@@ -22,8 +22,9 @@
 #'   o \code{"flora"}.
 #' @param edition Edición del listado oficial a consultar:
 #'   \itemize{
-#'     \item \code{"latest"} (por defecto): Listado de Fauna 2023 (v.2023 MAR) + Listado de Flora 2018.
-#'     \item \code{"all"}: Incluye registros históricos de 2018, 2019 y 2023.
+#'     \item \code{"latest"} (por defecto): Listado de Fauna 2026 + Listado de Flora 2018.
+#'     \item \code{"all"}: Incluye registros históricos de 2018, 2019, 2023 y 2026.
+#'     \item \code{"2026"}: Exclusivamente la edición de Fauna 2026.
 #'     \item \code{"2023"}: Exclusivamente la edición de Fauna 2023.
 #'     \item \code{"2019"}: Exclusivamente la edición de Fauna 2019.
 #'     \item \code{"2018"}: Edición 2018 (Fauna 2018 y Flora 2018).
@@ -67,7 +68,7 @@
 #' @export
 cites_match <- function(splist,
                         taxon = c("all", "fauna", "flora"),
-                        edition = c("latest", "all", "2023", "2019", "2018"),
+                        edition = c("latest", "all", "2026", "2023", "2019", "2018"),
                         max_dist = 1,
                         allow_synonyms = TRUE,
                         genus_fallback = FALSE,

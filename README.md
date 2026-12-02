@@ -23,8 +23,8 @@ sobre el Comercio Internacional de Especies Amenazadas de Fauna y Flora
 Silvestres (CITES)**, publicados por el **Ministerio del Ambiente
 (MINAM)** como Autoridad Científica CITES del país.
 
-Incorpora los 4 listados oficiales nacionales (Fauna 2018, 2019, 2023 y
-Flora 2018), un backbone histórico unificado de más de 8,500 registros
+Incorpora los 5 listados oficiales nacionales (Fauna 2018, 2019, 2023,
+2026 y Flora 2018), un backbone histórico unificado de 10,301 registros
 con procedencia por fila, resolución de sinónimos y un motor de
 concordancia secuencial en 6 etapas (`cites_match()`).
 
@@ -50,10 +50,11 @@ herramientas activas:
 
 ``` r
 library(citesperu)
-#> ── citesperu ───────────────────────────────────────────────────────── v0.1.0 ──
+#> ── citesperu ───────────────────────────────────────────────────────── v0.2.0 ──
 #> ✔ cites_fauna_peru_2018    496 spp.            ✔ codigos_departamentos_pe 24 depts.      
 #> ✔ cites_flora_peru_2018    2506 taxa           ✔ cites_fauna_peru_2023    568 spp.       
 #> ✔ cites_fauna_peru_2019    523 spp.            ✔ cites_match()            matching engine
+#> ✔ cites_fauna_peru_2026    577 spp.
 #> ℹ Autoridad Científica: MINAM | Autoridades Administrativas: SERFOR / PRODUCE
 #> ℹ Usa cites_match() para concordancia o revisa la documentación (<https://paulesantos.github.io/citesperu/>)
 ```
@@ -99,6 +100,7 @@ conservando estrictamente su integridad documental y alcance temporal:
 | `cites_fauna_peru_2018` | [Listado Fauna CITES Perú - 2018](https://www.gob.pe/institucion/minam/informes-publicaciones/395692-listado-fauna-cites-peru-2018) | Fauna | **496 especies** oficiales (48 Ap. I, 448 Ap. II, más 16 en Ap. III\*) | 512 | PDF / Excel oficial |
 | `cites_fauna_peru_2019` | [Listado de Fauna CITES Perú 2019](https://www.gob.pe/institucion/minam/informes-publicaciones/395688-listado-fauna-cites-peru-2019-version-1-noviembre-del-2019) | Fauna | **523 registros** (con ámbito ecológico y género) | 523 | Excel oficial |
 | `cites_fauna_peru_2023` | [Listado de Fauna CITES Perú 2023](https://www.gob.pe/institucion/minam/informes-publicaciones/4109405-listado-de-fauna-cites-peru-2023) | Fauna | **568 especies** (48 Ap. I, 503 Ap. II, 17 Ap. III; CoP19 Panamá) | 568 | Excel oficial |
+| `cites_fauna_peru_2026` | [Listado de Fauna CITES Perú 2026](https://www.gob.pe/institucion/minam/informes-publicaciones/8881590-listado-de-fauna-cites-peru-2026) | Fauna | **577 especies** (55 Ap. I, 507 Ap. II, 15 Ap. III) | 577 | Excel oficial |
 | `cites_flora_peru_2018` | [Listado Flora CITES Perú - 2018](https://www.gob.pe/institucion/minam/informes-publicaciones/395685-listado-flora-cites-peru-2018) | Flora | **2506 taxa** en 9 familias botánicas (12 Ap. I, 2493 Ap. II, 1 Ap. III) | 2506 | PDF / Excel oficial |
 | `codigos_departamentos_pe` | Acrónimos Biogeográficos de Lamas & Encarnación (1976) | Geografía | 24 acrónimos estándar departamentales y códigos UBIGEO del INEI | 24 | Referencia técnica |
 
@@ -113,10 +115,10 @@ el balance oficial nacional.*
 
 `cites_match()` no consulta los archivos fuente en cada llamada. Trabaja
 con un backbone interno preindexado (`cites_backbone`) construido a
-partir de la fauna 2023 y la flora 2018: la combinación que representa
-`edition = "latest"`. También conserva las ediciones de fauna 2018 y
-2019. El índice reúne nombres aceptados y sinonimias registradas en las
-fuentes del MINAM; cada coincidencia conserva el Apéndice CITES, la
+partir de la fauna 2026 y la flora 2018: la combinación que representa
+`edition = "latest"`. También conserva las ediciones de fauna 2018, 2019
+y 2023. El índice reúne nombres aceptados y sinonimias registradas en
+las fuentes del MINAM; cada coincidencia conserva el Apéndice CITES, la
 edición efectiva y la referencia de origen (`source_dataset`,
 `source_row_id`, `source_title` y `source_url`).
 
@@ -176,7 +178,7 @@ geográficos.
 |----|----|----|
 | `splist` | `character` o `data.frame` | Vector de nombres científicos o data frame que contenga nombres. |
 | `taxon` | `"all"` (default), `"fauna"`, `"flora"` | Permite restringir la búsqueda a un reino específico (evita ambigüedades homónimas). |
-| `edition` | `"latest"` (default), `"all"`, `"2023"`, `"2019"`, `"2018"` | Edición oficial a consultar. Por defecto combina Fauna 2023 + Flora 2018. |
+| `edition` | `"latest"` (default), `"all"`, `"2026"`, `"2023"`, `"2019"`, `"2018"` | Edición oficial a consultar. Por defecto combina Fauna 2026 + Flora 2018. |
 | `max_dist` | `integer` (default `1`) | Distancia máxima de edición permitida en la fase *fuzzy*. |
 | `allow_synonyms` | `TRUE` (default) / `FALSE` | Permite o desactiva la resolución automática de sinónimos oficiales. |
 | `genus_fallback` | `FALSE` (default) / `TRUE` | Si es `TRUE`, binomios sin coincidencia específica se comparan también con el índice de géneros. |

@@ -59,6 +59,7 @@ citesperu_attach_message <- function() {
     "cites_fauna_peru_2018"    = "496 spp.",
     "cites_fauna_peru_2019"    = "523 spp.",
     "cites_fauna_peru_2023"    = "568 spp.",
+    "cites_fauna_peru_2026"    = "577 spp.",
     "cites_match()"            = "matching engine"
   )
 

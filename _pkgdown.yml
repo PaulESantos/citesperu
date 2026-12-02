@@ -88,6 +88,7 @@ reference:
     desc: "Bases de datos oficiales de especies de fauna silvestre reguladas."
     contents:
       - cites_fauna_peru_2023
+      - cites_fauna_peru_2026
       - cites_fauna_peru_2019
       - cites_fauna_peru_2018
 

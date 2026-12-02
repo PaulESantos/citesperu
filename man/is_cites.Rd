@@ -9,21 +9,21 @@
 is_cites(
   splist,
   taxon = c("all", "fauna", "flora"),
-  edition = c("latest", "all", "2023", "2019", "2018"),
+  edition = c("latest", "all", "2026", "2023", "2019", "2018"),
   allow_synonyms = TRUE
 )
 
 is_cites_pe(
   splist,
   taxon = c("all", "fauna", "flora"),
-  edition = c("latest", "all", "2023", "2019", "2018"),
+  edition = c("latest", "all", "2026", "2023", "2019", "2018"),
   allow_synonyms = TRUE
 )
 
 cites_is_cites(
   splist,
   taxon = c("all", "fauna", "flora"),
-  edition = c("latest", "all", "2023", "2019", "2018"),
+  edition = c("latest", "all", "2026", "2023", "2019", "2018"),
   allow_synonyms = TRUE
 )
 }
