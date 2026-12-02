@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">citesperu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,6 +39,15 @@
       <small>Source: <a href="https://github.com/PaulESantos/citesperu/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.0" id="citesperu-020">citesperu 0.2.0<a class="anchor" aria-label="anchor" href="#citesperu-020"></a></h2>
+<ul><li>Incorpora <code>cites_fauna_peru_2026</code>: 577 especies y 17 variables del listado MINAM 2026 (55 Ap. I, 507 Ap. II y 15 Ap. III).</li>
+<li>
+<code>edition = "latest"</code> consulta fauna 2026 y flora 2018. Se añade <code>edition = "2026"</code> a <code><a href="../reference/cites_match.html">cites_match()</a></code> e <code><a href="../reference/is_cites.html">is_cites()</a></code> y sus alias; se conservan las ediciones históricas 2018, 2019 y 2023.</li>
+<li>Regenera el backbone con nombres aceptados, sinónimos y procedencia de 2026.</li>
+<li>Incluye el Excel fuente sin modificaciones y scripts de importación y reconstrucción, con validación por clase y apéndice contra la hoja Resumen.</li>
+<li>Actualiza ayuda, README, viñetas y referencia del sitio.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="citesperu-010">citesperu 0.1.0<a class="anchor" aria-label="anchor" href="#citesperu-010"></a></h2><p class="text-muted">CRAN release: 2026-10-08</p>
 <ul><li>
@@ -107,7 +116,8 @@
 <li>Se integró detección de conflictos homónimos (<code>citesperu_conflicts()</code>) y soporte para silenciado mediante <code>options(citesperu.quiet = TRUE)</code> y <code><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressPackageStartupMessages()</a></code>.</li>
 </ul></li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

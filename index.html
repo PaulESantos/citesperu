@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">citesperu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,7 @@
 <!-- badges: start -->
 
 <p><strong>citesperu</strong> es un paquete de R para consultar, estructurar y contrastar de manera reproducible los listados oficiales de fauna y flora silvestres del Perú incluidas en los Apéndices de la <strong>Convención sobre el Comercio Internacional de Especies Amenazadas de Fauna y Flora Silvestres (CITES)</strong>, publicados por el <strong>Ministerio del Ambiente (MINAM)</strong> como Autoridad Científica CITES del país.</p>
-<p>Incorpora los 4 listados oficiales nacionales (Fauna 2018, 2019, 2023 y Flora 2018), un backbone histórico unificado de más de 8,500 registros con procedencia por fila, resolución de sinónimos y un motor de concordancia secuencial en 6 etapas (<code><a href="reference/cites_match.html">cites_match()</a></code>).</p>
+<p>Incorpora los 5 listados oficiales nacionales (Fauna 2018, 2019, 2023, 2026 y Flora 2018), un backbone histórico unificado de 10,301 registros con procedencia por fila, resolución de sinónimos y un motor de concordancia secuencial en 6 etapas (<code><a href="reference/cites_match.html">cites_match()</a></code>).</p>
 <hr>
 <div class="section level2">
 <h2 id="instalación">Instalación<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n"></a>
@@ -76,10 +76,11 @@
 <p>Al cargar la librería, <a href="https://github.com/PaulESantos/citesperu" class="external-link">citesperu</a> despliega un banner informativo al estilo de <a href="https://tidyverse.tidyverse.org" class="external-link">tidyverse</a> resumiendo las bases oficiales disponibles y herramientas activas:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PaulESantos/citesperu" class="external-link">citesperu</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; ── citesperu ───────────────────────────────────────────────────────── v0.1.0 ──</span></span>
+<span><span class="co">#&gt; ── citesperu ───────────────────────────────────────────────────────── v0.2.0 ──</span></span>
 <span><span class="co">#&gt; ✔ cites_fauna_peru_2018    496 spp.            ✔ codigos_departamentos_pe 24 depts.      </span></span>
 <span><span class="co">#&gt; ✔ cites_flora_peru_2018    2506 taxa           ✔ cites_fauna_peru_2023    568 spp.       </span></span>
 <span><span class="co">#&gt; ✔ cites_fauna_peru_2019    523 spp.            ✔ cites_match()            matching engine</span></span>
+<span><span class="co">#&gt; ✔ cites_fauna_peru_2026    577 spp.</span></span>
 <span><span class="co">#&gt; ℹ Autoridad Científica: MINAM | Autoridades Administrativas: SERFOR / PRODUCE</span></span>
 <span><span class="co">#&gt; ℹ Usa cites_match() para concordancia o revisa la documentación (&lt;https://paulesantos.github.io/citesperu/&gt;)</span></span></code></pre></div>
 <hr>
@@ -149,6 +150,15 @@
 <td align="center">Excel oficial</td>
 </tr>
 <tr>
+<td><code>cites_fauna_peru_2026</code></td>
+<td><a href="https://www.gob.pe/institucion/minam/informes-publicaciones/8881590-listado-de-fauna-cites-peru-2026" class="external-link">Listado de Fauna CITES Perú 2026</a></td>
+<td align="center">Fauna</td>
+<td>
+<strong>577 especies</strong> (55 Ap. I, 507 Ap. II, 15 Ap. III)</td>
+<td align="center">577</td>
+<td align="center">Excel oficial</td>
+</tr>
+<tr>
 <td><code>cites_flora_peru_2018</code></td>
 <td><a href="https://www.gob.pe/institucion/minam/informes-publicaciones/395685-listado-flora-cites-peru-2018" class="external-link">Listado Flora CITES Perú - 2018</a></td>
 <td align="center">Flora</td>
@@ -173,7 +183,7 @@
 <div class="section level2">
 <h2 id="backbone-taxonómico-y-flujo-de-concordancia">Backbone taxonómico y flujo de concordancia<a class="anchor" aria-label="anchor" href="#backbone-taxon%C3%B3mico-y-flujo-de-concordancia"></a>
 </h2>
-<p><code><a href="reference/cites_match.html">cites_match()</a></code> no consulta los archivos fuente en cada llamada. Trabaja con un backbone interno preindexado (<code>cites_backbone</code>) construido a partir de la fauna 2023 y la flora 2018: la combinación que representa <code>edition = "latest"</code>. También conserva las ediciones de fauna 2018 y 2019. El índice reúne nombres aceptados y sinonimias registradas en las fuentes del MINAM; cada coincidencia conserva el Apéndice CITES, la edición efectiva y la referencia de origen (<code>source_dataset</code>, <code>source_row_id</code>, <code>source_title</code> y <code>source_url</code>).</p>
+<p><code><a href="reference/cites_match.html">cites_match()</a></code> no consulta los archivos fuente en cada llamada. Trabaja con un backbone interno preindexado (<code>cites_backbone</code>) construido a partir de la fauna 2026 y la flora 2018: la combinación que representa <code>edition = "latest"</code>. También conserva las ediciones de fauna 2018, 2019 y 2023. El índice reúne nombres aceptados y sinonimias registradas en las fuentes del MINAM; cada coincidencia conserva el Apéndice CITES, la edición efectiva y la referencia de origen (<code>source_dataset</code>, <code>source_row_id</code>, <code>source_title</code> y <code>source_url</code>).</p>
 <p>El flujo es secuencial: una etapa solo recibe los nombres que no fueron resueltos por la anterior.</p>
 <pre class="text"><code>Entrada → clasificación del nombre
         → exact → synonym → suffix → fuzzy → genus → unmatched</code></pre>
@@ -264,9 +274,9 @@
 <tr>
 <td><code>edition</code></td>
 <td>
-<code>"latest"</code> (default), <code>"all"</code>, <code>"2023"</code>, <code>"2019"</code>, <code>"2018"</code>
+<code>"latest"</code> (default), <code>"all"</code>, <code>"2026"</code>, <code>"2023"</code>, <code>"2019"</code>, <code>"2018"</code>
 </td>
-<td>Edición oficial a consultar. Por defecto combina Fauna 2023 + Flora 2018.</td>
+<td>Edición oficial a consultar. Por defecto combina Fauna 2026 + Flora 2018.</td>
 </tr>
 <tr>
 <td><code>max_dist</code></td>

@@ -26,6 +26,11 @@ authorities:
 
 ## Baseline Datasets
 
+- [`cites_fauna_peru_2026`](https://paulesantos.github.io/citesperu/reference/cites_fauna_peru_2026.md):
+  MINAM 2026 checklist with 577 species (55 in Appendix I, 507 in II and
+  15 in III). Default fauna reference for matching; editions 2018, 2019
+  and 2023 remain available.
+
 - [`cites_fauna_peru_2018`](https://paulesantos.github.io/citesperu/reference/cites_fauna_peru_2018.md):
   Official checklist of Peruvian fauna listed in CITES Appendices I, II,
   and III (2018 edition). Contains 496 official species (48 in Appendix

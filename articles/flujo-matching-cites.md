@@ -45,16 +45,16 @@ regulatoria final deben contrastarse con la fuente oficial vigente.
 En lugar de consultar archivos tabulares dispersos en tiempo de
 ejecución, `citesperu` cuenta con un **backbone taxonómico interno
 pre-indexado** (`cites_backbone`) integrado en el paquete. Para
-`edition = "latest"`, el motor consulta la combinación de fauna 2023 y
+`edition = "latest"`, el motor consulta la combinación de fauna 2026 y
 flora 2018; las demás ediciones cambian el subconjunto de referencia, no
 el orden del pipeline.
 
-- **Volumen y versiones:** Más de 8,500 registros taxonómicos que
-  preservan fauna 2018, 2019 y 2023, además de flora 2018; cada
-  coincidencia devuelve edición y referencia de origen.
+- **Volumen y versiones:** 10,301 registros taxonómicos que preservan
+  fauna 2018, 2019, 2023 y 2026, además de flora 2018; cada coincidencia
+  devuelve edición y referencia de origen.
 - **Fauna:** Articula las ediciones de 2018 (496 spp. oficiales), 2019
-  (523 registros con ámbito ecológico) y 2023 (568 especies con las
-  enmiendas CoP19 Panamá).
+  (523 registros con ámbito ecológico) 2023 (568 especies con las
+  enmiendas CoP19 Panamá) y 2026 (577 especies).
 - **Flora:** Articula el catálogo botánico oficial 2018 (2,506 taxa en 9
   familias, incluyendo Orchidaceae con 2,215 taxa y Cactaceae con 186
   taxa tratadas según el estándar de Hunt 2016).
@@ -165,10 +165,10 @@ Carguemos el paquete:
 ``` r
 
 library(citesperu)
-#> ── citesperu ───────────────────────────────────────────────────────── v0.1.0 ──
+#> ── citesperu ───────────────────────────────────────────────────────── v0.2.0 ──
 #> ✔ cites_flora_peru_2018 2506 taxa           ✔ cites_fauna_peru_2023 568 spp.       
-#> ✔ cites_fauna_peru_2018 496 spp.            ✔ cites_match()         matching engine
-#> ✔ cites_fauna_peru_2019 523 spp.            
+#> ✔ cites_fauna_peru_2018 496 spp.            ✔ cites_fauna_peru_2026 577 spp.       
+#> ✔ cites_fauna_peru_2019 523 spp.            ✔ cites_match()         matching engine
 #> ℹ Listado de Especies de Flora y Fauna Silvestre CITES - Perú.
 #> Autoridad Científica: MINAM / Dirección General de Diversidad Biológica
 ```

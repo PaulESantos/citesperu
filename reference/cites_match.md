@@ -30,7 +30,7 @@ un pipeline de concordancia secuencial optimizado:
 cites_match(
   splist,
   taxon = c("all", "fauna", "flora"),
-  edition = c("latest", "all", "2023", "2019", "2018"),
+  edition = c("latest", "all", "2026", "2023", "2019", "2018"),
   max_dist = 1,
   allow_synonyms = TRUE,
   genus_fallback = FALSE,
@@ -40,7 +40,7 @@ cites_match(
 cites_matching(
   splist,
   taxon = c("all", "fauna", "flora"),
-  edition = c("latest", "all", "2023", "2019", "2018"),
+  edition = c("latest", "all", "2026", "2023", "2019", "2018"),
   max_dist = 1,
   allow_synonyms = TRUE,
   genus_fallback = FALSE,
@@ -50,7 +50,7 @@ cites_matching(
 match_cites_pe(
   splist,
   taxon = c("all", "fauna", "flora"),
-  edition = c("latest", "all", "2023", "2019", "2018"),
+  edition = c("latest", "all", "2026", "2023", "2019", "2018"),
   max_dist = 1,
   allow_synonyms = TRUE,
   genus_fallback = FALSE,
@@ -74,10 +74,12 @@ match_cites_pe(
 
   Edición del listado oficial a consultar:
 
-  - `"latest"` (por defecto): Listado de Fauna 2023 (v.2023 MAR) +
-    Listado de Flora 2018.
+  - `"latest"` (por defecto): Listado de Fauna 2026 + Listado de Flora
+    2018.
 
-  - `"all"`: Incluye registros históricos de 2018, 2019 y 2023.
+  - `"all"`: Incluye registros históricos de 2018, 2019, 2023 y 2026.
+
+  - `"2026"`: Exclusivamente la edición de Fauna 2026.
 
   - `"2023"`: Exclusivamente la edición de Fauna 2023.
 

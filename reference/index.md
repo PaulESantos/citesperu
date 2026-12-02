@@ -24,6 +24,8 @@ Bases de datos oficiales de especies de fauna silvestre reguladas.
 
 - [`cites_fauna_peru_2023`](https://paulesantos.github.io/citesperu/reference/cites_fauna_peru_2023.md)
   : Fauna silvestre de Perú incluida en los Apéndices de la CITES (2023)
+- [`cites_fauna_peru_2026`](https://paulesantos.github.io/citesperu/reference/cites_fauna_peru_2026.md)
+  : Fauna del Perú incluida en los Apéndices CITES (2026)
 - [`cites_fauna_peru_2019`](https://paulesantos.github.io/citesperu/reference/cites_fauna_peru_2019.md)
   : Fauna silvestre de Perú incluida en los Apéndices de la CITES (2019)
 - [`cites_fauna_peru_2018`](https://paulesantos.github.io/citesperu/reference/cites_fauna_peru_2018.md)
