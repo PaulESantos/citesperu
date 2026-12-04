@@ -17,6 +17,11 @@ concordancia secuencial en 6 etapas
 
 ## Instalación
 
+La versión publicada en CRAN se instala con
+`install.packages("citesperu")`. La versión 0.2.0 de este repositorio
+incorpora fauna 2026; comprueba la versión instalada con
+`packageVersion("citesperu")` antes de reproducir estos ejemplos.
+
 Puedes instalar la versión de desarrollo de **citesperu** desde GitHub
 mediante [`pak`](https://pak.r-lib.org/) o
 [`remotes`](https://remotes.r-lib.org/):
@@ -30,23 +35,76 @@ pak::pak("PaulESantos/citesperu")
 # remotes::install_github("PaulESantos/citesperu")
 ```
 
-Al cargar la librería,
-[citesperu](https://github.com/PaulESantos/citesperu) despliega un
-banner informativo al estilo de
-[tidyverse](https://tidyverse.tidyverse.org) resumiendo las bases
-oficiales disponibles y herramientas activas:
-
 ``` r
 
 library(citesperu)
-#> ── citesperu ───────────────────────────────────────────────────────── v0.2.0 ──
-#> ✔ cites_fauna_peru_2018    496 spp.            ✔ codigos_departamentos_pe 24 depts.      
-#> ✔ cites_flora_peru_2018    2506 taxa           ✔ cites_fauna_peru_2023    568 spp.       
-#> ✔ cites_fauna_peru_2019    523 spp.            ✔ cites_match()            matching engine
-#> ✔ cites_fauna_peru_2026    577 spp.
-#> ℹ Autoridad Científica: MINAM | Autoridades Administrativas: SERFOR / PRODUCE
-#> ℹ Usa cites_match() para concordancia o revisa la documentación (<https://paulesantos.github.io/citesperu/>)
 ```
+
+Para silenciar el mensaje de inicio, usa
+`suppressPackageStartupMessages(library(citesperu))`.
+
+## Novedades de 0.2.0 y consultas reproducibles
+
+La referencia predeterminada cambia de fauna 2023 a fauna 2026: 577
+especies, 55 en Apéndice I, 507 en II y 15 en III. Flora sigue usando la
+edición 2018. `latest` significa la edición más reciente **incluida en
+esta versión del paquete**; no consulta ni actualiza los listados por
+Internet.
+
+``` r
+
+data(cites_fauna_peru_2026)
+table(cites_fauna_peru_2026$apendice)
+```
+
+``` R
+##
+##   I  II III
+##  55 507  15
+```
+
+``` r
+
+# El mismo nombre tiene distinto tratamiento según la edición.
+columnas <- c("input_name", "accepted_name", "match_type", "apendice",
+              "edition_used", "source_dataset", "source_row_id")
+cites_match("Accipiter bicolor", edition = "2023")[, columnas]
+```
+
+``` R
+## # A tibble: 1 × 7
+##   input_name       accepted_name match_type apendice edition_used source_dataset
+##   <chr>            <chr>         <chr>      <chr>    <chr>        <chr>
+## 1 Accipiter bicol… Accipiter bi… exact      II       2023         cites_fauna_p…
+## # ℹ 1 more variable: source_row_id <chr>
+```
+
+``` r
+
+cites_match("Accipiter bicolor", edition = "2026")[, columnas]
+```
+
+``` R
+## # A tibble: 1 × 7
+##   input_name       accepted_name match_type apendice edition_used source_dataset
+##   <chr>            <chr>         <chr>      <chr>    <chr>        <chr>
+## 1 Accipiter bicol… Astur bicolor synonym    II       2026         cites_fauna_p…
+## # ℹ 1 more variable: source_row_id <chr>
+```
+
+Fija `edition` y registra `packageVersion("citesperu")` para reproducir
+un análisis. `edition = "2026"` consulta solo fauna; para flora usa
+`taxon = "flora", edition = "2018"`. `edition = "all"` busca en el
+histórico y devuelve una coincidencia por entrada, no una serie
+temporal: la coincidencia exacta precede a la sinonimia, incluso si el
+nombre exacto pertenece a una edición anterior. Compara ediciones por
+separado.
+
+La inclusión en CITES regula el comercio internacional y no equivale a
+una categoría nacional de amenaza. `categoria_nacional` y `uicn`
+reproducen lo consignado en cada publicación; no son evaluaciones
+actualizadas en tiempo real. Un resultado `FALSE` o `unmatched` no
+demuestra ausencia de protección legal.
 
 ------------------------------------------------------------------------
 
@@ -62,10 +120,10 @@ niveles institucionales:
   Dictámenes de Extracción No Perjudicial (DENP) y elabora los listados
   oficiales nacionales.
 - **Autoridades Administrativas:** [SERFOR](https://www.gob.pe/serfor)
-  (flora y fauna silvestre terrestre) y [PRODUCE /
-  SANIPES](https://www.gob.pe/produce) (recursos hidrobiológicos marinos
-  y continentales). Emiten los permisos y certificados de exportación,
-  importación y reexportación CITES.
+  (flora y fauna silvestre terrestre) y
+  [PRODUCE](https://www.gob.pe/produce) (recursos hidrobiológicos
+  marinos y continentales). Emiten los permisos y certificados de
+  exportación, importación y reexportación CITES.
 - **Entidades de Observancia:** SUNAT (Aduanas), Policía Nacional del
   Perú (DIRMEAMB), DICAPI (Autoridad Marítima / Guardacostas) y FEMA
   (Fiscalías Especializadas en Materia Ambiental).
@@ -187,25 +245,13 @@ y revisa `match_assessment`.
 
 ## Ejemplos de Uso
 
-### 1. Verificación booleana ultrarrápida (`is_cites()`)
+### 1. Verificación booleana conservadora (`is_cites()`)
 
 Ideal para filtros lógicos inmediatos en pipelines de datos:
 
 ``` r
 
 library(citesperu)
-```
-
-``` R
-## ── citesperu ───────────────────────────────────────────────────────── v0.1.0 ──
-## ✔ cites_flora_peru_2018 2506 taxa           ✔ cites_fauna_peru_2023 568 spp.       
-## ✔ cites_fauna_peru_2018 496 spp.            ✔ cites_match()         matching engine
-## ✔ cites_fauna_peru_2019 523 spp.            
-## ℹ Listado de Especies de Flora y Fauna Silvestre CITES - Perú.
-## Autoridad Científica: MINAM / Dirección General de Diversidad Biológica
-```
-
-``` r
 
 especies <- c("Tremarctos ornatus", "Cedrela odorata", "Homo sapiens")
 is_cites(especies)
@@ -241,15 +287,15 @@ res[, c("input_name", "accepted_name", "match_type", "match_assessment",
 ``` R
 ## # A tibble: 8 × 8
 ##   input_name         accepted_name match_type match_assessment is_cites apendice
-##   <chr>              <chr>         <chr>      <chr>            <lgl>    <chr>   
-## 1 Tremarctos ornatus Tremarctos o… exact      matched          TRUE     I       
-## 2 Epipedobates femo… Allobates fe… synonym    matched          TRUE     II      
-## 3 Paphiopedilum bes… Phragmipediu… synonym    matched          TRUE     I       
-## 4 Cedrela odoratus   Cedrela odor… suffix     requires_taxono… TRUE     III     
-## 5 Tremarctos ornatu  Tremarctos o… fuzzy      requires_taxono… TRUE     I       
-## 6 Swietenia macroph… Swietenia ma… fuzzy      requires_taxono… TRUE     II      
-## 7 Touit sp.          Touit spp.    genus      requires_specie… TRUE     II      
-## 8 Homo sapiens       <NA>          unmatched  not_listed       FALSE    <NA>    
+##   <chr>              <chr>         <chr>      <chr>            <lgl>    <chr>
+## 1 Tremarctos ornatus Tremarctos o… exact      matched          TRUE     I
+## 2 Epipedobates femo… Allobates fe… synonym    matched          TRUE     II
+## 3 Paphiopedilum bes… Phragmipediu… synonym    matched          TRUE     I
+## 4 Cedrela odoratus   Cedrela odor… suffix     requires_taxono… TRUE     III
+## 5 Tremarctos ornatu  Tremarctos o… fuzzy      requires_taxono… TRUE     I
+## 6 Swietenia macroph… Swietenia ma… fuzzy      requires_taxono… TRUE     II
+## 7 Touit sp.          Touit spp.    genus      requires_specie… TRUE     II
+## 8 Homo sapiens       <NA>          unmatched  not_listed       FALSE    <NA>
 ## # ℹ 2 more variables: edition_used <chr>, source_dataset <chr>
 ```
 
@@ -271,11 +317,11 @@ cites_classify_names(c(
 ``` R
 ## # A tibble: 4 × 14
 ##   input_index input_name       canonical_name orig_genus orig_species infra_rank
-##         <int> <chr>            <chr>          <chr>      <chr>        <chr>     
-## 1           1 Swietenia macro… Swietenia mac… Swietenia  macrophylla  <NA>      
-## 2           2 Phragmipedium b… Phragmipedium… Phragmipe… boissierian… var.      
-## 3           3 Cedrela cf. odo… Cedrela odora… Cedrela    odorata      <NA>      
-## 4           4 Touit sp.        Touit          Touit      <NA>         <NA>      
+##         <int> <chr>            <chr>          <chr>      <chr>        <chr>
+## 1           1 Swietenia macro… Swietenia mac… Swietenia  macrophylla  <NA>
+## 2           2 Phragmipedium b… Phragmipedium… Phragmipe… boissierian… var.
+## 3           3 Cedrela cf. odo… Cedrela odora… Cedrela    odorata      <NA>
+## 4           4 Touit sp.        Touit          Touit      <NA>         <NA>
 ## # ℹ 8 more variables: orig_infraspecies <chr>, author <chr>, rank <dbl>,
 ## #   has_cf <lgl>, has_aff <lgl>, is_sp <lgl>, is_spp <lgl>, had_hybrid <lgl>
 ```
@@ -283,8 +329,10 @@ cites_classify_names(c(
 ### 4. Integración en flujos tabulares con `{dplyr}`
 
 [`cites_match()`](https://paulesantos.github.io/citesperu/reference/cites_match.md)
-acepta directamente `data.frame` o `tibble`, facilitando la limpieza de
-inventarios biológicos o registros aduaneros:
+acepta vectores y tablas. En tablas detecta columnas como `species`,
+`especie`, `nombre_cientifico`, `scientific_name`, `name` o `taxon`; si
+no encuentra ninguna, usa la primera columna. Para nombres de columna
+personalizados, pasa explícitamente el vector, como en este ejemplo:
 
 ``` r
 
@@ -311,11 +359,11 @@ inventario_evaluado
 ``` R
 ## # A tibble: 4 × 11
 ##      id nombre_campo       cantidad_individuos accepted_name apendice match_type
-##   <int> <chr>                            <dbl> <chr>         <chr>    <chr>     
-## 1     1 Tremarctos ornatus                   2 Tremarctos o… I        exact     
-## 2     2 Epipedobates femo…                  15 Allobates fe… II       synonym   
-## 3     3 Cedrela odoratus                     1 Cedrela odor… III      suffix    
-## 4     4 Zea mays                           100 <NA>          <NA>     unmatched 
+##   <int> <chr>                            <dbl> <chr>         <chr>    <chr>
+## 1     1 Tremarctos ornatus                   2 Tremarctos o… I        exact
+## 2     2 Epipedobates femo…                  15 Allobates fe… II       synonym
+## 3     3 Cedrela odoratus                     1 Cedrela odor… III      suffix
+## 4     4 Zea mays                           100 <NA>          <NA>     unmatched
 ## # ℹ 5 more variables: match_assessment <chr>, edition_used <chr>,
 ## #   source_dataset <chr>, source_row_id <chr>, is_cites <lgl>
 ```
@@ -324,8 +372,8 @@ inventario_evaluado
 
 ## Viñeta Técnica de Consulta
 
-Para un desglose metodológico exhaustivo, fundamentos biológicos y
-comparativas de rendimiento, consulta la viñeta incluida en el paquete:
+Para un desglose metodológico exhaustivo, criterios de concordancia y
+trazabilidad, consulta la viñeta incluida en el paquete:
 
 ``` r
 

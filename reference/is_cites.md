@@ -46,7 +46,11 @@ cites_is_cites(
 
 - edition:
 
-  Edición del listado oficial a consultar (`"latest"` por defecto).
+  Edición del listado: `"latest"` (fauna 2026 y flora 2018), `"all"`,
+  `"2026"`, `"2023"`, `"2019"` o `"2018"`. Las ediciones 2019, 2023 y
+  2026 contienen solo fauna. Véase
+  [`cites_match()`](https://paulesantos.github.io/citesperu/reference/cites_match.md)
+  para la prioridad entre ediciones.
 
 - allow_synonyms:
 
@@ -55,12 +59,20 @@ cites_is_cites(
 
 ## Value
 
-Un vector lógico (`TRUE`, `FALSE` o `NA`) con la misma longitud que
-`splist`.
+Un vector lógico (`TRUE`, `FALSE` o `NA`) con la misma longitud que el
+vector de nombres (o tantas posiciones como filas de la tabla). `NA`
+indica una entrada ausente, vacía o compuesta solo de espacios. `FALSE`
+incluye nombres no encontrados y coincidencias que requieren validación;
+no implica ausencia de protección legal.
 
 ## Examples
 
 ``` r
+# Entradas inciertas y ausentes
+is_cites(c("Astur bicolor", "Touit sp.", "Tremarctos ornatu", NA, ""),
+         edition = "2026")
+#> [1]  TRUE FALSE FALSE    NA    NA
+
 # Consulta vectorizada simple
 is_cites(c(
   "Tremarctos ornatus",

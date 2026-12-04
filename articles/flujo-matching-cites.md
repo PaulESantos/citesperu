@@ -31,7 +31,7 @@ suelen presentar:
 
 El paquete **`citesperu`** provee un motor de concordancia taxonómica
 ([`cites_match()`](https://paulesantos.github.io/citesperu/reference/cites_match.md))
-y una función booleana de alta velocidad
+y una función booleana conservadora
 ([`is_cites()`](https://paulesantos.github.io/citesperu/reference/is_cites.md))
 diseñados específicamente para resolver estas problemáticas con
 trazabilidad documental. La concordancia automatizada es una ayuda para
@@ -104,14 +104,14 @@ etapas:
          ├───> 5. Genus match (Consulta a nivel genérico / sp.)
          │       └─ SÍ -> match_type: "genus" (dist = 0)
          │
-         └───> 6. Unmatched (Especie no incluida en CITES Perú)
+         └───> 6. Unmatched (Nombre sin coincidencia en el alcance consultado)
                  └─ match_type: "unmatched" (is_cites: FALSE)
 ```
 
 ### Detalle de cada etapa:
 
-1.  **Direct Match (`exact`):** Coincidencia estricta O(1) con un nombre
-    CITES aceptado. Se asigna de inmediato el Apéndice, estatus legal y
+1.  **Direct Match (`exact`):** Coincidencia exacta con un nombre CITES
+    aceptado. Se asigna de inmediato el Apéndice, estatus legal y
     taxonomía correspondiente.
 2.  **Synonym Match (`synonym`):** Si el nombre no coincide con un
     nombre aceptado, se busca en la base de sinónimos oficiales del
@@ -251,6 +251,49 @@ cites_match("Swietenia macrophylla", taxon = "fauna")[, c("input_name", "is_cite
 
 ### Consultar ediciones históricas (`edition`)
 
+`latest` usa fauna 2026 y flora 2018 en esta versión; no descarga
+novedades. Para reproducir resultados, fija la edición y conserva la
+versión del paquete. `all` devuelve una fila por entrada y mantiene la
+prioridad de etapas: una coincidencia exacta histórica precede a un
+sinónimo de 2026. No representa el historial completo de cambios.
+
+``` r
+
+campos <- c("input_name", "accepted_name", "match_type", "apendice",
+            "edition_used", "source_dataset", "source_row_id")
+cites_match("Accipiter bicolor", edition = "2023")[, campos]
+#> # A tibble: 1 × 7
+#>   input_name       accepted_name match_type apendice edition_used source_dataset
+#>   <chr>            <chr>         <chr>      <chr>    <chr>        <chr>         
+#> 1 Accipiter bicol… Accipiter bi… exact      II       2023         cites_fauna_p…
+#> # ℹ 1 more variable: source_row_id <chr>
+cites_match("Accipiter bicolor", edition = "2026")[, campos]
+#> # A tibble: 1 × 7
+#>   input_name       accepted_name match_type apendice edition_used source_dataset
+#>   <chr>            <chr>         <chr>      <chr>    <chr>        <chr>         
+#> 1 Accipiter bicol… Astur bicolor synonym    II       2026         cites_fauna_p…
+#> # ℹ 1 more variable: source_row_id <chr>
+# La flora no forma parte de la edición 2026.
+cites_match("Cedrela odorata", taxon = "flora", edition = "2018")[, campos]
+#> # A tibble: 1 × 7
+#>   input_name      accepted_name  match_type apendice edition_used source_dataset
+#>   <chr>           <chr>          <chr>      <chr>    <chr>        <chr>         
+#> 1 Cedrela odorata Cedrela odora… exact      III      2018         cites_flora_p…
+#> # ℹ 1 more variable: source_row_id <chr>
+```
+
+[`is_cites()`](https://paulesantos.github.io/citesperu/reference/is_cites.md)
+devuelve `NA` para entradas ausentes o vacías. Devuelve `FALSE` para
+coincidencias inciertas y nombres sin coincidencia; esto no demuestra
+que una especie carezca de protección legal.
+
+``` r
+
+is_cites(c("Astur bicolor", "Touit sp.", "Tremarctos ornatu", NA, ""),
+         edition = "2026")
+#> [1]  TRUE FALSE FALSE    NA    NA
+```
+
 ``` r
 
 # Consultar la edición 2018
@@ -295,18 +338,21 @@ inventario_validado <- bind_cols(
     cites_aceptado = accepted_name,
     apendice,
     tipo_match = match_type,
+    match_assessment, edition_used, source_dataset, source_row_id,
     es_cites = is_cites
   )
 )
 
 inventario_validado
-#> # A tibble: 4 × 6
-#>   codigo_muestra nombre_declarado    cites_aceptado apendice tipo_match es_cites
-#>   <chr>          <chr>               <chr>          <chr>    <chr>      <lgl>   
-#> 1 M-01           Tremarctos ornatus  Tremarctos or… I        exact      TRUE    
-#> 2 M-02           Epipedobates femor… Allobates fem… II       synonym    TRUE    
-#> 3 M-03           Cedrela odoratus    Cedrela odora… III      suffix     TRUE    
-#> 4 M-04           Zea mays            NA             NA       unmatched  FALSE
+#> # A tibble: 4 × 10
+#>   codigo_muestra nombre_declarado       cites_aceptado      apendice tipo_match
+#>   <chr>          <chr>                  <chr>               <chr>    <chr>     
+#> 1 M-01           Tremarctos ornatus     Tremarctos ornatus  I        exact     
+#> 2 M-02           Epipedobates femoralis Allobates femoralis II       synonym   
+#> 3 M-03           Cedrela odoratus       Cedrela odorata     III      suffix    
+#> 4 M-04           Zea mays               NA                  NA       unmatched 
+#> # ℹ 5 more variables: match_assessment <chr>, edition_used <chr>,
+#> #   source_dataset <chr>, source_row_id <chr>, es_cites <lgl>
 ```
 
 ------------------------------------------------------------------------

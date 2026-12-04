@@ -66,6 +66,7 @@
 <div class="section level2">
 <h2 id="instalación">Instalación<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n"></a>
 </h2>
+<p>La versión publicada en CRAN se instala con <code>install.packages("citesperu")</code>. La versión 0.2.0 de este repositorio incorpora fauna 2026; comprueba la versión instalada con <code>packageVersion("citesperu")</code> antes de reproducir estos ejemplos.</p>
 <p>Puedes instalar la versión de desarrollo de <strong>citesperu</strong> desde GitHub mediante <a href="https://pak.r-lib.org/" class="external-link"><code>pak</code></a> o <a href="https://remotes.r-lib.org/" class="external-link"><code>remotes</code></a>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Usando pak (recomendado)</span></span>
@@ -73,16 +74,39 @@
 <span></span>
 <span><span class="co"># O usando remotes</span></span>
 <span><span class="co"># remotes::install_github("PaulESantos/citesperu")</span></span></code></pre></div>
-<p>Al cargar la librería, <a href="https://github.com/PaulESantos/citesperu" class="external-link">citesperu</a> despliega un banner informativo al estilo de <a href="https://tidyverse.tidyverse.org" class="external-link">tidyverse</a> resumiendo las bases oficiales disponibles y herramientas activas:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PaulESantos/citesperu" class="external-link">citesperu</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; ── citesperu ───────────────────────────────────────────────────────── v0.2.0 ──</span></span>
-<span><span class="co">#&gt; ✔ cites_fauna_peru_2018    496 spp.            ✔ codigos_departamentos_pe 24 depts.      </span></span>
-<span><span class="co">#&gt; ✔ cites_flora_peru_2018    2506 taxa           ✔ cites_fauna_peru_2023    568 spp.       </span></span>
-<span><span class="co">#&gt; ✔ cites_fauna_peru_2019    523 spp.            ✔ cites_match()            matching engine</span></span>
-<span><span class="co">#&gt; ✔ cites_fauna_peru_2026    577 spp.</span></span>
-<span><span class="co">#&gt; ℹ Autoridad Científica: MINAM | Autoridades Administrativas: SERFOR / PRODUCE</span></span>
-<span><span class="co">#&gt; ℹ Usa cites_match() para concordancia o revisa la documentación (&lt;https://paulesantos.github.io/citesperu/&gt;)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PaulESantos/citesperu" class="external-link">citesperu</a></span><span class="op">)</span></span></code></pre></div>
+<p>Para silenciar el mensaje de inicio, usa <code>suppressPackageStartupMessages(library(citesperu))</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="novedades-de-020-y-consultas-reproducibles">Novedades de 0.2.0 y consultas reproducibles<a class="anchor" aria-label="anchor" href="#novedades-de-020-y-consultas-reproducibles"></a>
+</h2>
+<p>La referencia predeterminada cambia de fauna 2023 a fauna 2026: 577 especies, 55 en Apéndice I, 507 en II y 15 en III. Flora sigue usando la edición 2018. <code>latest</code> significa la edición más reciente <strong>incluida en esta versión del paquete</strong>; no consulta ni actualiza los listados por Internet.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">cites_fauna_peru_2026</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">cites_fauna_peru_2026</span><span class="op">$</span><span class="va">apendice</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="do">##   I  II III</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="do">##  55 507  15</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># El mismo nombre tiene distinto tratamiento según la edición.</span></span>
+<span><span class="va">columnas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"input_name"</span>, <span class="st">"accepted_name"</span>, <span class="st">"match_type"</span>, <span class="st">"apendice"</span>,</span>
+<span>              <span class="st">"edition_used"</span>, <span class="st">"source_dataset"</span>, <span class="st">"source_row_id"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/cites_match.html">cites_match</a></span><span class="op">(</span><span class="st">"Accipiter bicolor"</span>, edition <span class="op">=</span> <span class="st">"2023"</span><span class="op">)</span><span class="op">[</span>, <span class="va">columnas</span><span class="op">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="do">## # A tibble: 1 × 7</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="do">##   input_name       accepted_name match_type apendice edition_used source_dataset</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="do">##   &lt;chr&gt;            &lt;chr&gt;         &lt;chr&gt;      &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="do">## 1 Accipiter bicol… Accipiter bi… exact      II       2023         cites_fauna_p…</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="do">## # ℹ 1 more variable: source_row_id &lt;chr&gt;</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/cites_match.html">cites_match</a></span><span class="op">(</span><span class="st">"Accipiter bicolor"</span>, edition <span class="op">=</span> <span class="st">"2026"</span><span class="op">)</span><span class="op">[</span>, <span class="va">columnas</span><span class="op">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="do">## # A tibble: 1 × 7</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="do">##   input_name       accepted_name match_type apendice edition_used source_dataset</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="do">##   &lt;chr&gt;            &lt;chr&gt;         &lt;chr&gt;      &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="do">## 1 Accipiter bicol… Astur bicolor synonym    II       2026         cites_fauna_p…</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="do">## # ℹ 1 more variable: source_row_id &lt;chr&gt;</span></span></code></pre></div>
+<p>Fija <code>edition</code> y registra <code>packageVersion("citesperu")</code> para reproducir un análisis. <code>edition = "2026"</code> consulta solo fauna; para flora usa <code>taxon = "flora", edition = "2018"</code>. <code>edition = "all"</code> busca en el histórico y devuelve una coincidencia por entrada, no una serie temporal: la coincidencia exacta precede a la sinonimia, incluso si el nombre exacto pertenece a una edición anterior. Compara ediciones por separado.</p>
+<p>La inclusión en CITES regula el comercio internacional y no equivale a una categoría nacional de amenaza. <code>categoria_nacional</code> y <code>uicn</code> reproducen lo consignado en cada publicación; no son evaluaciones actualizadas en tiempo real. Un resultado <code>FALSE</code> o <code>unmatched</code> no demuestra ausencia de protección legal.</p>
 <hr>
 </div>
 <div class="section level2">
@@ -93,7 +117,7 @@
 <li>
 <strong>Autoridad Científica:</strong> <a href="https://www.gob.pe/minam" class="external-link">Ministerio del Ambiente (MINAM)</a>, a través de la Dirección General de Diversidad Biológica (DGDB). Asesora científicamente, emite los Dictámenes de Extracción No Perjudicial (DENP) y elabora los listados oficiales nacionales.</li>
 <li>
-<strong>Autoridades Administrativas:</strong> <a href="https://www.gob.pe/serfor" class="external-link">SERFOR</a> (flora y fauna silvestre terrestre) y <a href="https://www.gob.pe/produce" class="external-link">PRODUCE / SANIPES</a> (recursos hidrobiológicos marinos y continentales). Emiten los permisos y certificados de exportación, importación y reexportación CITES.</li>
+<strong>Autoridades Administrativas:</strong> <a href="https://www.gob.pe/serfor" class="external-link">SERFOR</a> (flora y fauna silvestre terrestre) y <a href="https://www.gob.pe/produce" class="external-link">PRODUCE</a> (recursos hidrobiológicos marinos y continentales). Emiten los permisos y certificados de exportación, importación y reexportación CITES.</li>
 <li>
 <strong>Entidades de Observancia:</strong> SUNAT (Aduanas), Policía Nacional del Perú (DIRMEAMB), DICAPI (Autoridad Marítima / Guardacostas) y FEMA (Fiscalías Especializadas en Materia Ambiental).</li>
 </ul>
@@ -315,27 +339,21 @@
 <h2 id="ejemplos-de-uso">Ejemplos de Uso<a class="anchor" aria-label="anchor" href="#ejemplos-de-uso"></a>
 </h2>
 <div class="section level3">
-<h3 id="id_1-verificación-booleana-ultrarrápida-is_cites">1. Verificación booleana ultrarrápida (<code>is_cites()</code>)<a class="anchor" aria-label="anchor" href="#id_1-verificaci%C3%B3n-booleana-ultrarr%C3%A1pida-is_cites"></a>
+<h3 id="id_1-verificación-booleana-conservadora-is_cites">1. Verificación booleana conservadora (<code>is_cites()</code>)<a class="anchor" aria-label="anchor" href="#id_1-verificaci%C3%B3n-booleana-conservadora-is_cites"></a>
 </h3>
 <p>Ideal para filtros lógicos inmediatos en pipelines de datos:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PaulESantos/citesperu" class="external-link">citesperu</a></span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb5"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="do">## ── citesperu ───────────────────────────────────────────────────────── v0.1.0 ──</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="do">## ✔ cites_flora_peru_2018 2506 taxa           ✔ cites_fauna_peru_2023 568 spp.       </span></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="do">## ✔ cites_fauna_peru_2018 496 spp.            ✔ cites_match()         matching engine</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="do">## ✔ cites_fauna_peru_2019 523 spp.            </span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="do">## ℹ Listado de Especies de Flora y Fauna Silvestre CITES - Perú.</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="do">## Autoridad Científica: MINAM / Dirección General de Diversidad Biológica</span></span></code></pre></div>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">especies</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Tremarctos ornatus"</span>, <span class="st">"Cedrela odorata"</span>, <span class="st">"Homo sapiens"</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PaulESantos/citesperu" class="external-link">citesperu</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">especies</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Tremarctos ornatus"</span>, <span class="st">"Cedrela odorata"</span>, <span class="st">"Homo sapiens"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/is_cites.html">is_cites</a></span><span class="op">(</span><span class="va">especies</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb7"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="do">## [1]  TRUE  TRUE FALSE</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="do">## [1]  TRUE  TRUE FALSE</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="id_2-motor-de-concordancia-taxonómica-cites_match">2. Motor de concordancia taxonómica (<code>cites_match()</code>)<a class="anchor" aria-label="anchor" href="#id_2-motor-de-concordancia-taxon%C3%B3mica-cites_match"></a>
 </h3>
 <p>Demostración de los diferentes tipos de coincidencia en una sola consulta:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cites_match.html">cites_match</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Tremarctos ornatus"</span>,      <span class="co"># 1. Exacto: Fauna Ap. I (Oso de anteojos)</span></span>
 <span>  <span class="st">"Epipedobates femoralis"</span>,  <span class="co"># 2. Sinónimo: Fauna Ap. II -&gt; Allobates femoralis</span></span>
@@ -350,46 +368,46 @@
 <span><span class="co"># Seleccionar columnas clave para visualización</span></span>
 <span><span class="va">res</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"input_name"</span>, <span class="st">"accepted_name"</span>, <span class="st">"match_type"</span>, <span class="st">"match_assessment"</span>,</span>
 <span>        <span class="st">"is_cites"</span>, <span class="st">"apendice"</span>, <span class="st">"edition_used"</span>, <span class="st">"source_dataset"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
-<div class="sourceCode" id="cb9"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="do">## # A tibble: 8 × 8</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="do">##   input_name         accepted_name match_type match_assessment is_cites apendice</span></span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="do">##   &lt;chr&gt;              &lt;chr&gt;         &lt;chr&gt;      &lt;chr&gt;            &lt;lgl&gt;    &lt;chr&gt;   </span></span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="do">## 1 Tremarctos ornatus Tremarctos o… exact      matched          TRUE     I       </span></span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="do">## 2 Epipedobates femo… Allobates fe… synonym    matched          TRUE     II      </span></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="do">## 3 Paphiopedilum bes… Phragmipediu… synonym    matched          TRUE     I       </span></span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="do">## 4 Cedrela odoratus   Cedrela odor… suffix     requires_taxono… TRUE     III     </span></span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="do">## 5 Tremarctos ornatu  Tremarctos o… fuzzy      requires_taxono… TRUE     I       </span></span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="do">## 6 Swietenia macroph… Swietenia ma… fuzzy      requires_taxono… TRUE     II      </span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="do">## 7 Touit sp.          Touit spp.    genus      requires_specie… TRUE     II      </span></span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="do">## 8 Homo sapiens       &lt;NA&gt;          unmatched  not_listed       FALSE    &lt;NA&gt;    </span></span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="do">## # ℹ 2 more variables: edition_used &lt;chr&gt;, source_dataset &lt;chr&gt;</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="do">## # A tibble: 8 × 8</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="do">##   input_name         accepted_name match_type match_assessment is_cites apendice</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="do">##   &lt;chr&gt;              &lt;chr&gt;         &lt;chr&gt;      &lt;chr&gt;            &lt;lgl&gt;    &lt;chr&gt;</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="do">## 1 Tremarctos ornatus Tremarctos o… exact      matched          TRUE     I</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="do">## 2 Epipedobates femo… Allobates fe… synonym    matched          TRUE     II</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="do">## 3 Paphiopedilum bes… Phragmipediu… synonym    matched          TRUE     I</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="do">## 4 Cedrela odoratus   Cedrela odor… suffix     requires_taxono… TRUE     III</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="do">## 5 Tremarctos ornatu  Tremarctos o… fuzzy      requires_taxono… TRUE     I</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="do">## 6 Swietenia macroph… Swietenia ma… fuzzy      requires_taxono… TRUE     II</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="do">## 7 Touit sp.          Touit spp.    genus      requires_specie… TRUE     II</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="do">## 8 Homo sapiens       &lt;NA&gt;          unmatched  not_listed       FALSE    &lt;NA&gt;</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="do">## # ℹ 2 more variables: edition_used &lt;chr&gt;, source_dataset &lt;chr&gt;</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="id_3-clasificación-taxonómica-y-extracción-de-componentes-cites_classify_names">3. Clasificación taxonómica y extracción de componentes (<code>cites_classify_names()</code>)<a class="anchor" aria-label="anchor" href="#id_3-clasificaci%C3%B3n-taxon%C3%B3mica-y-extracci%C3%B3n-de-componentes-cites_classify_names"></a>
 </h3>
 <p>Descompone nombres científicos extrayendo rangos infraespecíficos, autores y marcadores de indeterminación:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/cites_classify_names.html">cites_classify_names</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Swietenia macrophylla King"</span>,</span>
 <span>  <span class="st">"Phragmipedium boissierianum var. czerwiakowianum"</span>,</span>
 <span>  <span class="st">"Cedrela cf. odorata"</span>,</span>
 <span>  <span class="st">"Touit sp."</span></span>
 <span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="do">## # A tibble: 4 × 14</span></span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="do">##   input_index input_name       canonical_name orig_genus orig_species infra_rank</span></span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="do">##         &lt;int&gt; &lt;chr&gt;            &lt;chr&gt;          &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt;     </span></span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="do">## 1           1 Swietenia macro… Swietenia mac… Swietenia  macrophylla  &lt;NA&gt;      </span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="do">## 2           2 Phragmipedium b… Phragmipedium… Phragmipe… boissierian… var.      </span></span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="do">## 3           3 Cedrela cf. odo… Cedrela odora… Cedrela    odorata      &lt;NA&gt;      </span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="do">## 4           4 Touit sp.        Touit          Touit      &lt;NA&gt;         &lt;NA&gt;      </span></span>
-<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="do">## # ℹ 8 more variables: orig_infraspecies &lt;chr&gt;, author &lt;chr&gt;, rank &lt;dbl&gt;,</span></span>
-<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="do">## #   has_cf &lt;lgl&gt;, has_aff &lt;lgl&gt;, is_sp &lt;lgl&gt;, is_spp &lt;lgl&gt;, had_hybrid &lt;lgl&gt;</span></span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="do">## # A tibble: 4 × 14</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="do">##   input_index input_name       canonical_name orig_genus orig_species infra_rank</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="do">##         &lt;int&gt; &lt;chr&gt;            &lt;chr&gt;          &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt;</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="do">## 1           1 Swietenia macro… Swietenia mac… Swietenia  macrophylla  &lt;NA&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="do">## 2           2 Phragmipedium b… Phragmipedium… Phragmipe… boissierian… var.</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="do">## 3           3 Cedrela cf. odo… Cedrela odora… Cedrela    odorata      &lt;NA&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="do">## 4           4 Touit sp.        Touit          Touit      &lt;NA&gt;         &lt;NA&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="do">## # ℹ 8 more variables: orig_infraspecies &lt;chr&gt;, author &lt;chr&gt;, rank &lt;dbl&gt;,</span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="do">## #   has_cf &lt;lgl&gt;, has_aff &lt;lgl&gt;, is_sp &lt;lgl&gt;, is_spp &lt;lgl&gt;, had_hybrid &lt;lgl&gt;</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="id_4-integración-en-flujos-tabulares-con-dplyr">4. Integración en flujos tabulares con <code>{dplyr}</code>
 <a class="anchor" aria-label="anchor" href="#id_4-integraci%C3%B3n-en-flujos-tabulares-con-dplyr"></a>
 </h3>
-<p><code><a href="reference/cites_match.html">cites_match()</a></code> acepta directamente <code>data.frame</code> o <code>tibble</code>, facilitando la limpieza de inventarios biológicos o registros aduaneros:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<p><code><a href="reference/cites_match.html">cites_match()</a></code> acepta vectores y tablas. En tablas detecta columnas como <code>species</code>, <code>especie</code>, <code>nombre_cientifico</code>, <code>scientific_name</code>, <code>name</code> o <code>taxon</code>; si no encuentra ninguna, usa la primera columna. Para nombres de columna personalizados, pasa explícitamente el vector, como en este ejemplo:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">inventario</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
@@ -408,23 +426,23 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">inventario_evaluado</span></span></code></pre></div>
-<div class="sourceCode" id="cb13"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="do">## # A tibble: 4 × 11</span></span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="do">##      id nombre_campo       cantidad_individuos accepted_name apendice match_type</span></span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="do">##   &lt;int&gt; &lt;chr&gt;                            &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;    &lt;chr&gt;     </span></span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="do">## 1     1 Tremarctos ornatus                   2 Tremarctos o… I        exact     </span></span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="do">## 2     2 Epipedobates femo…                  15 Allobates fe… II       synonym   </span></span>
-<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="do">## 3     3 Cedrela odoratus                     1 Cedrela odor… III      suffix    </span></span>
-<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="do">## 4     4 Zea mays                           100 &lt;NA&gt;          &lt;NA&gt;     unmatched </span></span>
-<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="do">## # ℹ 5 more variables: match_assessment &lt;chr&gt;, edition_used &lt;chr&gt;,</span></span>
-<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="do">## #   source_dataset &lt;chr&gt;, source_row_id &lt;chr&gt;, is_cites &lt;lgl&gt;</span></span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="do">## # A tibble: 4 × 11</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="do">##      id nombre_campo       cantidad_individuos accepted_name apendice match_type</span></span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a><span class="do">##   &lt;int&gt; &lt;chr&gt;                            &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;    &lt;chr&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a><span class="do">## 1     1 Tremarctos ornatus                   2 Tremarctos o… I        exact</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a><span class="do">## 2     2 Epipedobates femo…                  15 Allobates fe… II       synonym</span></span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="do">## 3     3 Cedrela odoratus                     1 Cedrela odor… III      suffix</span></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="do">## 4     4 Zea mays                           100 &lt;NA&gt;          &lt;NA&gt;     unmatched</span></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="do">## # ℹ 5 more variables: match_assessment &lt;chr&gt;, edition_used &lt;chr&gt;,</span></span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="do">## #   source_dataset &lt;chr&gt;, source_row_id &lt;chr&gt;, is_cites &lt;lgl&gt;</span></span></code></pre></div>
 <hr>
 </div>
 </div>
 <div class="section level2">
 <h2 id="viñeta-técnica-de-consulta">Viñeta Técnica de Consulta<a class="anchor" aria-label="anchor" href="#vi%C3%B1eta-t%C3%A9cnica-de-consulta"></a>
 </h2>
-<p>Para un desglose metodológico exhaustivo, fundamentos biológicos y comparativas de rendimiento, consulta la viñeta incluida en el paquete:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<p>Para un desglose metodológico exhaustivo, criterios de concordancia y trazabilidad, consulta la viñeta incluida en el paquete:</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"flujo-matching-cites"</span>, package <span class="op">=</span> <span class="st">"citesperu"</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
@@ -483,8 +501,8 @@
 <li><a href="https://github.com/PaulESantos/citesperu/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/PaulESantos/citesperu/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 <li><a href="https://github.com/PaulESantos/citesperu" class="external-link"><img src="https://img.shields.io/badge/development-active-355E3B.svg" alt="Development status"></a></li>
 <li><a href="https://app.codecov.io/gh/PaulESantos/citesperu" class="external-link"><img src="https://codecov.io/gh/PaulESantos/citesperu/graph/badge.svg" alt="Codecov test coverage"></a></li>
-<li><a href="https://cran.r-project.org/package=citesperu" class="external-link"><img src="http://cranlogs.r-pkg.org/badges/grand-total/citesperu?color=green"></a></li>
-<li><a href="https://cran.r-project.org/package=citesperu" class="external-link"><img src="http://cranlogs.r-pkg.org/badges/last-week/citesperu?color=green"></a></li>
+<li><a href="https://cran.r-project.org/package=citesperu" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/citesperu?color=green"></a></li>
+<li><a href="https://cran.r-project.org/package=citesperu" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/last-week/citesperu?color=green"></a></li>
 </ul>
 </div>
 

@@ -17,8 +17,8 @@ authorities:
   publishing the official national checklists.
 
 - **Administrative Authorities:** SERFOR (National Forest and Wildlife
-  Service) for terrestrial wildlife and flora; PRODUCE / SANIPES for
-  aquatic and marine species. They issue CITES permits and certificates.
+  Service) for terrestrial wildlife and flora; PRODUCE for aquatic and
+  marine species. They issue CITES permits and certificates.
 
 - **Enforcement Entities:** SUNAT (Customs), Peruvian National Police
   (DIRMEAMB), DICAPI (Coast Guard), and Environmental Prosecutors

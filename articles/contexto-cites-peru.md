@@ -56,10 +56,16 @@ supervisar las cuotas de comercio:
       plantas no acuáticas).
     - Emite autorizaciones de exportación, importación y reexportación
       para recursos forestales y de fauna terrestre.
-2.  **PRODUCE (Ministerio de la Producción) / SANIPES:**
+2.  **PRODUCE (Ministerio de la Producción):**
     - *Ámbito de competencia:* Recursos hidrobiológicos (peces
       continentales y marinos, tiburones, mantarrayas, corales y
       mamíferos acuáticos).
+
+Las autoridades administrativas son SERFOR y PRODUCE, según la
+[orientación de
+OSINFOR](https://www.gob.pe/28103-contribucion-en-la-gestion-del-cites).
+SANIPES tiene competencias sanitarias; no se presenta aquí como
+autoridad administrativa CITES independiente.
 
 ### C. Entidades de Observancia y Control Fronterizo
 
@@ -95,28 +101,31 @@ situ** y protección del patrimonio natural de la Nación):
 - **Flora Silvestre Amenazada del Perú:** Aprobada mediante el **Decreto
   Supremo n.° 043-2006-AG**.
 
-En los datasets incluidos en `citesperu`, la categorización del D.S.
-004-2014-MINAGRI y las categorías globales de la UICN se encuentran
-vinculadas directamente:
+En los datasets, `categoria_nacional` y `uicn` conservan las categorías
+consignadas en la edición de origen. No se actualizan consultando las
+listas en línea. Las categorías amenazadas CR, EN y VU se distinguen de
+NT (Casi Amenazado) y DD (Datos Insuficientes); un valor ausente no
+significa ausencia de amenaza. La inclusión en CITES y la categoría de
+amenaza son atributos distintos:
 
 ``` r
 
 # Ejemplo: Especies de fauna peruana en Apéndice I que están amenazadas nacionalmente
-data(cites_fauna_peru_2023)
+data(cites_fauna_peru_2026)
 
-cites_fauna_peru_2023 %>%
-  filter(apendice == "I", !is.na(categoria_nacional), categoria_nacional != "-") %>%
+cites_fauna_peru_2026 %>%
+  filter(apendice == "I", categoria_nacional %in% c("CR", "EN", "VU")) %>%
   select(especie = especie_nombre_cientifico, clase, apendice, categoria_nacional, uicn) %>%
   head(6)
 #> # A tibble: 6 × 5
-#>   especie             clase    apendice categoria_nacional uicn 
-#>   <chr>               <chr>    <chr>    <chr>              <chr>
-#> 1 Telmatobius culeus  AMPHIBIA I        CR                 EN   
-#> 2 Harpia harpyja      AVES     I        VU                 VU   
-#> 3 Vultur gryphus      AVES     I        EN                 VU   
-#> 4 Jabiru mycteria     AVES     I        NT                 LC   
-#> 5 Falco peregrinus    AVES     I        NT                 LC   
-#> 6 Penelope albipennis AVES     I        CR                 EN
+#>   especie              clase apendice categoria_nacional uicn 
+#>   <chr>                <chr> <chr>    <chr>              <chr>
+#> 1 Harpia harpyja       AVES  I        VU                 VU   
+#> 2 Vultur gryphus       AVES  I        EN                 VU   
+#> 3 Penelope albipennis  AVES  I        CR                 EN   
+#> 4 Primolius couloni    AVES  I        VU                 VU   
+#> 5 Rhea pennata         AVES  I        CR                 LC   
+#> 6 Spheniscus humboldti AVES  I        EN                 VU
 ```
 
 ------------------------------------------------------------------------

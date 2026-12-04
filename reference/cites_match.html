@@ -119,7 +119,9 @@ calificador <code>sp.</code>/<code>spp.</code>), que requiere validación a nive
 
 <dl><dt id="arg-splist">splist<a class="anchor" aria-label="anchor" href="#arg-splist"></a></dt>
 <dd><p>Vector de caracteres con nombres científicos, o un <code>data.frame</code> / <code>tibble</code>
-con una columna de nombres taxonómicos.</p></dd>
+con una columna de nombres taxonómicos. La detección de columnas sigue
+<code><a href="cites_classify_names.html">cites_classify_names()</a></code>; si ninguna coincide, se usa la primera columna.
+Para una columna personalizada, pasa explícitamente <code>tabla$columna</code>.</p></dd>
 
 
 <dt id="arg-taxon">taxon<a class="anchor" aria-label="anchor" href="#arg-taxon"></a></dt>
@@ -134,7 +136,10 @@ o <code>"flora"</code>.</p></dd>
 <li><p><code>"2023"</code>: Exclusivamente la edición de Fauna 2023.</p></li>
 <li><p><code>"2019"</code>: Exclusivamente la edición de Fauna 2019.</p></li>
 <li><p><code>"2018"</code>: Edición 2018 (Fauna 2018 y Flora 2018).</p></li>
-</ul></dd>
+</ul><p><code>latest</code> se refiere a los datos empaquetados, sin actualizaciones en línea.
+<code>all</code> devuelve una coincidencia por entrada, no una serie temporal:
+la etapa exacta precede a la sinonimia, incluso entre ediciones distintas.
+Dentro de cada etapa se prioriza la edición más reciente para un mismo nombre.</p></dd>
 
 
 <dt id="arg-max-dist">max_dist<a class="anchor" aria-label="anchor" href="#arg-max-dist"></a></dt>
@@ -150,7 +155,7 @@ sinónimos oficiales al taxón CITES aceptado. Si es <code>FALSE</code>, solo bu
 <dt id="arg-genus-fallback">genus_fallback<a class="anchor" aria-label="anchor" href="#arg-genus-fallback"></a></dt>
 <dd><p>Valor lógico. Si es <code>FALSE</code> (por defecto), los nombres binominales que no
 coinciden a nivel de especie permanecen como no listados (<code>unmatched</code>). Si es <code>TRUE</code>,
-se permite que binomios sin coincidencia específica hagan match con el género si este está regulado.</p></dd>
+se permite buscar el género entre los registros del listado, sin confirmar la especie.</p></dd>
 
 
 <dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
@@ -168,10 +173,38 @@ Sus valores son <code>"matched"</code>, <code>"not_listed"</code>,
 <code>"requires_species_validation"</code>, <code>"requires_taxonomic_validation"</code>
 y <code>"ambiguous_match"</code>.</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Fija <code>edition</code> y registra la versión del paquete para reproducir una consulta.
+Los apéndices y categorías corresponden a la publicación consultada.
+Un resultado <code>unmatched</code> no demuestra ausencia de protección legal.
+<code>max_dist = 0</code> desactiva la búsqueda difusa, pero no la etapa de sufijos;
+para una comprobación conservadora usa <code><a href="is_cites.html">is_cites()</a></code>.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Consulta exacta y sinónimos</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Comparar la misma entrada en dos ediciones</span></span></span>
+<span class="r-in"><span><span class="fu">cites_match</span><span class="op">(</span><span class="st">"Accipiter bicolor"</span>, edition <span class="op">=</span> <span class="st">"2023"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 19</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   input_index input_name  matched_name accepted_name match_type match_assessment</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>           1 Accipiter … Accipiter b… Accipiter bi… exact      matched         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 13 more variables: is_cites &lt;lgl&gt;, apendice &lt;chr&gt;, taxon &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   clase &lt;chr&gt;, familia &lt;chr&gt;, categoria_nacional &lt;chr&gt;, uicn &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   matched_dist &lt;int&gt;, edition_used &lt;chr&gt;, source_dataset &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   source_row_id &lt;chr&gt;, source_title &lt;chr&gt;, source_url &lt;chr&gt;</span></span>
+<span class="r-in"><span><span class="fu">cites_match</span><span class="op">(</span><span class="st">"Accipiter bicolor"</span>, edition <span class="op">=</span> <span class="st">"2026"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 19</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   input_index input_name  matched_name accepted_name match_type match_assessment</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>           1 Accipiter … Accipiter b… Astur bicolor synonym    matched         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 13 more variables: is_cites &lt;lgl&gt;, apendice &lt;chr&gt;, taxon &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   clase &lt;chr&gt;, familia &lt;chr&gt;, categoria_nacional &lt;chr&gt;, uicn &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   matched_dist &lt;int&gt;, edition_used &lt;chr&gt;, source_dataset &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   source_row_id &lt;chr&gt;, source_title &lt;chr&gt;, source_url &lt;chr&gt;</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Consulta exacta y sinónimos</span></span></span>
 <span class="r-in"><span><span class="fu">cites_match</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="st">"Tremarctos ornatus"</span>,</span></span>
 <span class="r-in"><span>  <span class="st">"Epipedobates femoralis"</span>,</span></span>

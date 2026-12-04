@@ -63,7 +63,11 @@ match_cites_pe(
 - splist:
 
   Vector de caracteres con nombres científicos, o un `data.frame` /
-  `tibble` con una columna de nombres taxonómicos.
+  `tibble` con una columna de nombres taxonómicos. La detección de
+  columnas sigue
+  [`cites_classify_names()`](https://paulesantos.github.io/citesperu/reference/cites_classify_names.md);
+  si ninguna coincide, se usa la primera columna. Para una columna
+  personalizada, pasa explícitamente `tabla$columna`.
 
 - taxon:
 
@@ -87,6 +91,12 @@ match_cites_pe(
 
   - `"2018"`: Edición 2018 (Fauna 2018 y Flora 2018).
 
+  `latest` se refiere a los datos empaquetados, sin actualizaciones en
+  línea. `all` devuelve una coincidencia por entrada, no una serie
+  temporal: la etapa exacta precede a la sinonimia, incluso entre
+  ediciones distintas. Dentro de cada etapa se prioriza la edición más
+  reciente para un mismo nombre.
+
 - max_dist:
 
   Distancia máxima de edición permitida para la fase difusa (*fuzzy
@@ -103,8 +113,8 @@ match_cites_pe(
 
   Valor lógico. Si es `FALSE` (por defecto), los nombres binominales que
   no coinciden a nivel de especie permanecen como no listados
-  (`unmatched`). Si es `TRUE`, se permite que binomios sin coincidencia
-  específica hagan match con el género si este está regulado.
+  (`unmatched`). Si es `TRUE`, se permite buscar el género entre los
+  registros del listado, sin confirmar la especie.
 
 - output:
 
@@ -124,9 +134,38 @@ fuente y la edición efectiva. Sus valores son `"matched"`,
 `"not_listed"`, `"requires_species_validation"`,
 `"requires_taxonomic_validation"` y `"ambiguous_match"`.
 
+## Details
+
+Fija `edition` y registra la versión del paquete para reproducir una
+consulta. Los apéndices y categorías corresponden a la publicación
+consultada. Un resultado `unmatched` no demuestra ausencia de protección
+legal. `max_dist = 0` desactiva la búsqueda difusa, pero no la etapa de
+sufijos; para una comprobación conservadora usa
+[`is_cites()`](https://paulesantos.github.io/citesperu/reference/is_cites.md).
+
 ## Examples
 
 ``` r
+# Comparar la misma entrada en dos ediciones
+cites_match("Accipiter bicolor", edition = "2023")
+#> # A tibble: 1 × 19
+#>   input_index input_name  matched_name accepted_name match_type match_assessment
+#>         <int> <chr>       <chr>        <chr>         <chr>      <chr>           
+#> 1           1 Accipiter … Accipiter b… Accipiter bi… exact      matched         
+#> # ℹ 13 more variables: is_cites <lgl>, apendice <chr>, taxon <chr>,
+#> #   clase <chr>, familia <chr>, categoria_nacional <chr>, uicn <chr>,
+#> #   matched_dist <int>, edition_used <chr>, source_dataset <chr>,
+#> #   source_row_id <chr>, source_title <chr>, source_url <chr>
+cites_match("Accipiter bicolor", edition = "2026")
+#> # A tibble: 1 × 19
+#>   input_index input_name  matched_name accepted_name match_type match_assessment
+#>         <int> <chr>       <chr>        <chr>         <chr>      <chr>           
+#> 1           1 Accipiter … Accipiter b… Astur bicolor synonym    matched         
+#> # ℹ 13 more variables: is_cites <lgl>, apendice <chr>, taxon <chr>,
+#> #   clase <chr>, familia <chr>, categoria_nacional <chr>, uicn <chr>,
+#> #   matched_dist <int>, edition_used <chr>, source_dataset <chr>,
+#> #   source_row_id <chr>, source_title <chr>, source_url <chr>
+
 # Consulta exacta y sinónimos
 cites_match(c(
   "Tremarctos ornatus",

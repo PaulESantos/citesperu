@@ -136,7 +136,7 @@ para recursos forestales y de fauna terrestre.</li>
 </ul>
 </li>
 <li>
-<strong>PRODUCE (Ministerio de la Producción) / SANIPES:</strong>
+<strong>PRODUCE (Ministerio de la Producción):</strong>
 <ul>
 <li>
 <em>Ámbito de competencia:</em> Recursos hidrobiológicos (peces
@@ -145,6 +145,9 @@ acuáticos).</li>
 </ul>
 </li>
 </ol>
+<p>Las autoridades administrativas son SERFOR y PRODUCE, según la <a href="https://www.gob.pe/28103-contribucion-en-la-gestion-del-cites" class="external-link">orientación
+de OSINFOR</a>. SANIPES tiene competencias sanitarias; no se presenta
+aquí como autoridad administrativa CITES independiente.</p>
 </div>
 <div class="section level3">
 <h3 id="c--entidades-de-observancia-y-control-fronterizo">C. Entidades de Observancia y Control Fronterizo<a class="anchor" aria-label="anchor" href="#c--entidades-de-observancia-y-control-fronterizo"></a>
@@ -193,26 +196,30 @@ Vulnerable (VU) y Casi Amenazado (NT).</li>
 <strong>Flora Silvestre Amenazada del Perú:</strong> Aprobada
 mediante el <strong>Decreto Supremo n.° 043-2006-AG</strong>.</li>
 </ul>
-<p>En los datasets incluidos en <code>citesperu</code>, la
-categorización del D.S. 004-2014-MINAGRI y las categorías globales de la
-UICN se encuentran vinculadas directamente:</p>
+<p>En los datasets, <code>categoria_nacional</code> y <code>uicn</code>
+conservan las categorías consignadas en la edición de origen. No se
+actualizan consultando las listas en línea. Las categorías amenazadas
+CR, EN y VU se distinguen de NT (Casi Amenazado) y DD (Datos
+Insuficientes); un valor ausente no significa ausencia de amenaza. La
+inclusión en CITES y la categoría de amenaza son atributos
+distintos:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Ejemplo: Especies de fauna peruana en Apéndice I que están amenazadas nacionalmente</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">cites_fauna_peru_2023</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">cites_fauna_peru_2026</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">cites_fauna_peru_2023</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">apendice</span> <span class="op">==</span> <span class="st">"I"</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">categoria_nacional</span><span class="op">)</span>, <span class="va">categoria_nacional</span> <span class="op">!=</span> <span class="st">"-"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span><span class="va">cites_fauna_peru_2026</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">apendice</span> <span class="op">==</span> <span class="st">"I"</span>, <span class="va">categoria_nacional</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CR"</span>, <span class="st">"EN"</span>, <span class="st">"VU"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span>especie <span class="op">=</span> <span class="va">especie_nombre_cientifico</span>, <span class="va">clase</span>, <span class="va">apendice</span>, <span class="va">categoria_nacional</span>, <span class="va">uicn</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
-<span><span class="co">#&gt;   especie             clase    apendice categoria_nacional uicn </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Telmatobius culeus  AMPHIBIA I        CR                 EN   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Harpia harpyja      AVES     I        VU                 VU   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Vultur gryphus      AVES     I        EN                 VU   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Jabiru mycteria     AVES     I        NT                 LC   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Falco peregrinus    AVES     I        NT                 LC   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Penelope albipennis AVES     I        CR                 EN</span></span></code></pre></div>
+<span><span class="co">#&gt;   especie              clase apendice categoria_nacional uicn </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Harpia harpyja       AVES  I        VU                 VU   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Vultur gryphus       AVES  I        EN                 VU   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Penelope albipennis  AVES  I        CR                 EN   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Primolius couloni    AVES  I        VU                 VU   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Rhea pennata         AVES  I        CR                 LC   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Spheniscus humboldti AVES  I        EN                 VU</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level2">
