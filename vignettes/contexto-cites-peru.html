@@ -398,13 +398,16 @@ no acuáticas).</li>
 <li>Emite autorizaciones de exportación, importación y reexportación
 para recursos forestales y de fauna terrestre.</li>
 </ul></li>
-<li><strong>PRODUCE (Ministerio de la Producción) / SANIPES:</strong>
+<li><strong>PRODUCE (Ministerio de la Producción):</strong>
 <ul>
 <li><em>Ámbito de competencia:</em> Recursos hidrobiológicos (peces
 continentales y marinos, tiburones, mantarrayas, corales y mamíferos
 acuáticos).</li>
 </ul></li>
 </ol>
+<p>Las autoridades administrativas son SERFOR y PRODUCE, según la <a href="https://www.gob.pe/28103-contribucion-en-la-gestion-del-cites">orientación
+de OSINFOR</a>. SANIPES tiene competencias sanitarias; no se presenta
+aquí como autoridad administrativa CITES independiente.</p>
 </div>
 <div id="c.-entidades-de-observancia-y-control-fronterizo" class="section level3">
 <h3>C. Entidades de Observancia y Control Fronterizo</h3>
@@ -445,25 +448,29 @@ Vulnerable (VU) y Casi Amenazado (NT).</li>
 <li><strong>Flora Silvestre Amenazada del Perú:</strong> Aprobada
 mediante el <strong>Decreto Supremo n.° 043-2006-AG</strong>.</li>
 </ul>
-<p>En los datasets incluidos en <code>citesperu</code>, la
-categorización del D.S. 004-2014-MINAGRI y las categorías globales de la
-UICN se encuentran vinculadas directamente:</p>
+<p>En los datasets, <code>categoria_nacional</code> y <code>uicn</code>
+conservan las categorías consignadas en la edición de origen. No se
+actualizan consultando las listas en línea. Las categorías amenazadas
+CR, EN y VU se distinguen de NT (Casi Amenazado) y DD (Datos
+Insuficientes); un valor ausente no significa ausencia de amenaza. La
+inclusión en CITES y la categoría de amenaza son atributos
+distintos:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Ejemplo: Especies de fauna peruana en Apéndice I que están amenazadas nacionalmente</span></span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">data</span>(cites_fauna_peru_2023)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">data</span>(cites_fauna_peru_2026)</span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>cites_fauna_peru_2023 <span class="sc">%&gt;%</span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="fu">filter</span>(apendice <span class="sc">==</span> <span class="st">&quot;I&quot;</span>, <span class="sc">!</span><span class="fu">is.na</span>(categoria_nacional), categoria_nacional <span class="sc">!=</span> <span class="st">&quot;-&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>cites_fauna_peru_2026 <span class="sc">%&gt;%</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="fu">filter</span>(apendice <span class="sc">==</span> <span class="st">&quot;I&quot;</span>, categoria_nacional <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;CR&quot;</span>, <span class="st">&quot;EN&quot;</span>, <span class="st">&quot;VU&quot;</span>)) <span class="sc">%&gt;%</span></span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">especie =</span> especie_nombre_cientifico, clase, apendice, categoria_nacional, uicn) <span class="sc">%&gt;%</span></span>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">6</span>)</span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;   especie             clase    apendice categoria_nacional uicn </span></span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;               &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt;              &lt;chr&gt;</span></span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 1 Telmatobius culeus  AMPHIBIA I        CR                 EN   </span></span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 2 Harpia harpyja      AVES     I        VU                 VU   </span></span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; 3 Vultur gryphus      AVES     I        EN                 VU   </span></span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; 4 Jabiru mycteria     AVES     I        NT                 LC   </span></span>
-<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; 5 Falco peregrinus    AVES     I        NT                 LC   </span></span>
-<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; 6 Penelope albipennis AVES     I        CR                 EN</span></span></code></pre></div>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;   especie              clase apendice categoria_nacional uicn </span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;              &lt;chr&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 1 Harpia harpyja       AVES  I        VU                 VU   </span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 2 Vultur gryphus       AVES  I        EN                 VU   </span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; 3 Penelope albipennis  AVES  I        CR                 EN   </span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; 4 Primolius couloni    AVES  I        VU                 VU   </span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; 5 Rhea pennata         AVES  I        CR                 LC   </span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; 6 Spheniscus humboldti AVES  I        EN                 VU</span></span></code></pre></div>
 <hr />
 </div>
 <div id="estructura-de-los-apéndices-cites-y-particularidades-nacionales" class="section level2">

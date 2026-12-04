@@ -1,5 +1,11 @@
 # citesperu 0.2.0
 
+* Aclara la prioridad de `edition = "all"`, el alcance temporal de `latest`
+  y la interpretación conservadora de `is_cites()`. Añade ejemplos de
+  comparación 2023/2026 y distingue las categorías de amenaza CR/EN/VU.
+* Corrige la documentación institucional: autoridades administrativas
+  SERFOR y PRODUCE; SANIPES no se presenta como autoridad CITES independiente.
+
 * Incorpora `cites_fauna_peru_2026`: 577 especies y 17 variables del listado
   MINAM 2026 (55 Ap. I, 507 Ap. II y 15 Ap. III).
 * `edition = "latest"` consulta fauna 2026 y flora 2018. Se añade

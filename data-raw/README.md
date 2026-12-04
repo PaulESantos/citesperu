@@ -8,7 +8,7 @@ Fuente: MINAM (2026), Dirección General de Diversidad Biológica,
 Archivo original proporcionado localmente:
 `8881590-listado-fauna-cites-peru-2026.xlsx` (123863 bytes).
 SHA-256: `904d2bcf4c761722344869675900b67b1f12cf780866c1b01bb218580653fdc9`.
-Inspección: 2026-12-01. No se modifica el Excel original.
+Inspección inicial: 2026-12-01. Revisión: 2026-12-03. No se modifica el Excel original.
 No se pudo verificar la ficha web durante esta actualización; la procedencia
 se documenta con el enlace proporcionado y la cita interna de la hoja Anexos.
 
@@ -36,3 +36,14 @@ edición, dataset, número de registro y referencia de publicación.
 No regenera ni sustituye los datasets históricos.
 
 La licencia MIT del código no atribuye esa licencia a los documentos del MINAM.
+
+## Verificación de la versión 0.2.0 (2026-12-03)
+
+Se comprobó el SHA-256 del archivo local y se compararon las 577 filas y
+17 columnas con el objeto distribuido en `data/`, después de aplicar las
+transformaciones descritas arriba: coincidencia completa. Los conteos por
+clase y apéndice también coinciden con la hoja `Resumen`.
+Esto verifica la fidelidad al archivo local; no autentica su publicación en
+Internet. La ficha de Gob.pe y el compendio no pudieron recuperarse durante
+la revisión. Antes del envío a CRAN, confirmar la publicación oficial y las
+condiciones de redistribución de los datos del MINAM.

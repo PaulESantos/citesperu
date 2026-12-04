@@ -13,3 +13,6 @@ data-raw/*
 !data-raw/8881590-listado-fauna-cites-peru-2026.xlsx
 docs
 Fauna_CITES_Peru_2018.rds
+
+# Local release validation artifacts
+dev/check-*/

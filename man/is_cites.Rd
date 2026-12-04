@@ -34,14 +34,20 @@ una columna de nombres taxonómicos.}
 \item{taxon}{Subconjunto de evaluación: \code{"all"} (fauna y flora, por defecto),
 \code{"fauna"} o \code{"flora"}.}
 
-\item{edition}{Edición del listado oficial a consultar (\code{"latest"} por defecto).}
+\item{edition}{Edición del listado: \code{"latest"} (fauna 2026 y flora 2018),
+\code{"all"}, \code{"2026"}, \code{"2023"}, \code{"2019"} o \code{"2018"}.
+Las ediciones 2019, 2023 y 2026 contienen solo fauna.
+Véase \code{\link[=cites_match]{cites_match()}} para la prioridad entre ediciones.}
 
 \item{allow_synonyms}{Si es \code{TRUE} (por defecto), considera válidos los sinónimos
 oficiales registrados en los documentos del MINAM.}
 }
 \value{
 Un vector lógico (\code{TRUE}, \code{FALSE} o \code{NA}) con la misma longitud
-que \code{splist}.
+que el vector de nombres (o tantas posiciones como filas de la tabla).
+\code{NA} indica una entrada ausente, vacía o compuesta solo de espacios.
+\code{FALSE} incluye nombres no encontrados y coincidencias que requieren
+validación; no implica ausencia de protección legal.
 }
 \description{
 Comprueba de forma vectorizada si cada uno de los nombres científicos consultados se
@@ -50,6 +56,10 @@ sin calificadores de incertidumbre. Las coincidencias por género, sufijo o apro
 deben revisarse con \code{cites_match()} y no devuelven \code{TRUE} en esta función.
 }
 \examples{
+# Entradas inciertas y ausentes
+is_cites(c("Astur bicolor", "Touit sp.", "Tremarctos ornatu", NA, ""),
+         edition = "2026")
+
 # Consulta vectorizada simple
 is_cites(c(
   "Tremarctos ornatus",

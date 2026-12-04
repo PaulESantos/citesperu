@@ -28,7 +28,7 @@ Sin embargo, los datos reales procedentes de inventarios biológicos, guías de 
 
 4. **Determinaciones genéricas incompletas:** Muestras rotuladas como morfoespecies (`sp.`, `spp.`, `indet.`), para las que es útil identificar si el género tiene registros CITES y luego confirmar la especie y la fuente aplicable.
 
-El paquete **`citesperu`** provee un motor de concordancia taxonómica (`cites_match()`) y una función booleana de alta velocidad (`is_cites()`) diseñados específicamente para resolver estas problemáticas con trazabilidad documental. La concordancia automatizada es una ayuda para revisar inventarios: la determinación taxonómica y la verificación regulatoria final deben contrastarse con la fuente oficial vigente.
+El paquete **`citesperu`** provee un motor de concordancia taxonómica (`cites_match()`) y una función booleana conservadora (`is_cites()`) diseñados específicamente para resolver estas problemáticas con trazabilidad documental. La concordancia automatizada es una ayuda para revisar inventarios: la determinación taxonómica y la verificación regulatoria final deben contrastarse con la fuente oficial vigente.
 
 ---
 
@@ -70,13 +70,13 @@ El motor de `cites_match()` procesa los nombres de entrada a través de un flujo
          ├───> 5. Genus match (Consulta a nivel genérico / sp.)
          │       └─ SÍ -> match_type: "genus" (dist = 0)
          │
-         └───> 6. Unmatched (Especie no incluida en CITES Perú)
+         └───> 6. Unmatched (Nombre sin coincidencia en el alcance consultado)
                  └─ match_type: "unmatched" (is_cites: FALSE)
 ```
 
 ### Detalle de cada etapa:
 
-1. **Direct Match (`exact`):** Coincidencia estricta O(1) con un nombre CITES aceptado. Se asigna de inmediato el Apéndice, estatus legal y taxonomía correspondiente.
+1. **Direct Match (`exact`):** Coincidencia exacta con un nombre CITES aceptado. Se asigna de inmediato el Apéndice, estatus legal y taxonomía correspondiente.
 2. **Synonym Match (`synonym`):** Si el nombre no coincide con un nombre aceptado, se busca en la base de sinónimos oficiales del MINAM. Al encontrar coincidencia, se identifica el `accepted_name` oficial y se le asigna el Apéndice del taxón aceptado.
 3. **Suffix Match (`suffix`):** Cuando existe una variación de sufijo permitida dentro del mismo género, se vincula al candidato oficial. El resultado queda marcado como `requires_taxonomic_validation`.
 4. **Fuzzy Match (`fuzzy`):** Busca coincidencias aproximadas con distancia de edición dentro del mismo género según el umbral `max_dist` (por defecto `1`). Si el género no se encuentra, evalúa géneros candidatos dentro del mismo presupuesto total. Si hay empate, devuelve `ambiguous_match` sin asignar Apéndice.
@@ -154,6 +154,30 @@ cites_match("Swietenia macrophylla", taxon = "fauna")[, c("input_name", "is_cite
 
 ### Consultar ediciones históricas (`edition`)
 
+`latest` usa fauna 2026 y flora 2018 en esta versión; no descarga novedades.
+Para reproducir resultados, fija la edición y conserva la versión del paquete.
+`all` devuelve una fila por entrada y mantiene la prioridad de etapas:
+una coincidencia exacta histórica precede a un sinónimo de 2026. No representa
+el historial completo de cambios.
+
+```{r comparar-ediciones}
+campos <- c("input_name", "accepted_name", "match_type", "apendice",
+            "edition_used", "source_dataset", "source_row_id")
+cites_match("Accipiter bicolor", edition = "2023")[, campos]
+cites_match("Accipiter bicolor", edition = "2026")[, campos]
+# La flora no forma parte de la edición 2026.
+cites_match("Cedrela odorata", taxon = "flora", edition = "2018")[, campos]
+```
+
+`is_cites()` devuelve `NA` para entradas ausentes o vacías. Devuelve `FALSE`
+para coincidencias inciertas y nombres sin coincidencia; esto no demuestra
+que una especie carezca de protección legal.
+
+```{r entradas-inciertas}
+is_cites(c("Astur bicolor", "Touit sp.", "Tremarctos ornatu", NA, ""),
+         edition = "2026")
+```
+
 ```{r}
 # Consultar la edición 2018
 cites_match("Tremarctos ornatus", edition = "2018")[, c("input_name", "apendice")]
@@ -188,6 +212,7 @@ inventario_validado <- bind_cols(
     cites_aceptado = accepted_name,
     apendice,
     tipo_match = match_type,
+    match_assessment, edition_used, source_dataset, source_row_id,
     es_cites = is_cites
   )
 )

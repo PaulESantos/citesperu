@@ -17,7 +17,9 @@
 #' }
 #'
 #' @param splist Vector de caracteres con nombres científicos, o un \code{data.frame} / \code{tibble}
-#'   con una columna de nombres taxonómicos.
+#'   con una columna de nombres taxonómicos. La detección de columnas sigue
+#'   [cites_classify_names()]; si ninguna coincide, se usa la primera columna.
+#'   Para una columna personalizada, pasa explícitamente `tabla$columna`.
 #' @param taxon Subconjunto de evaluación: \code{"all"} (fauna y flora, por defecto), \code{"fauna"}
 #'   o \code{"flora"}.
 #' @param edition Edición del listado oficial a consultar:
@@ -29,13 +31,17 @@
 #'     \item \code{"2019"}: Exclusivamente la edición de Fauna 2019.
 #'     \item \code{"2018"}: Edición 2018 (Fauna 2018 y Flora 2018).
 #'   }
+#'   `latest` se refiere a los datos empaquetados, sin actualizaciones en línea.
+#'   `all` devuelve una coincidencia por entrada, no una serie temporal:
+#'   la etapa exacta precede a la sinonimia, incluso entre ediciones distintas.
+#'   Dentro de cada etapa se prioriza la edición más reciente para un mismo nombre.
 #' @param max_dist Distancia máxima de edición permitida para la fase difusa (\emph{fuzzy match}).
 #'   Por defecto es \code{1} (permite 1 inserción, sustitución o eliminación dentro del mismo género).
 #' @param allow_synonyms Valor lógico. Si es \code{TRUE} (por defecto), resuelve coincidencias con
 #'   sinónimos oficiales al taxón CITES aceptado. Si es \code{FALSE}, solo busca nombres aceptados.
 #' @param genus_fallback Valor lógico. Si es \code{FALSE} (por defecto), los nombres binominales que no
 #'   coinciden a nivel de especie permanecen como no listados (\code{unmatched}). Si es \code{TRUE},
-#'   se permite que binomios sin coincidencia específica hagan match con el género si este está regulado.
+#'   se permite buscar el género entre los registros del listado, sin confirmar la especie.
 #' @param output Formato de salida:
 #'   \itemize{
 #'     \item \code{"standard"} (por defecto): Devuelve las columnas esenciales para análisis de conservación.
@@ -49,7 +55,18 @@
 #' \code{"requires_species_validation"}, \code{"requires_taxonomic_validation"}
 #' y \code{"ambiguous_match"}.
 #'
+#' @details
+#' Fija `edition` y registra la versión del paquete para reproducir una consulta.
+#' Los apéndices y categorías corresponden a la publicación consultada.
+#' Un resultado `unmatched` no demuestra ausencia de protección legal.
+#' `max_dist = 0` desactiva la búsqueda difusa, pero no la etapa de sufijos;
+#' para una comprobación conservadora usa [is_cites()].
+#'
 #' @examples
+#' # Comparar la misma entrada en dos ediciones
+#' cites_match("Accipiter bicolor", edition = "2023")
+#' cites_match("Accipiter bicolor", edition = "2026")
+#'
 #' # Consulta exacta y sinónimos
 #' cites_match(c(
 #'   "Tremarctos ornatus",

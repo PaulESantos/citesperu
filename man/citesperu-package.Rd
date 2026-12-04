@@ -19,7 +19,7 @@ through the Directorate General of Biological Diversity (DGDB), responsible
 for Non-Detriment Findings (NDF / DENP), scientific advisory, and publishing
 the official national checklists.
 \item \strong{Administrative Authorities:} SERFOR (National Forest and Wildlife
-Service) for terrestrial wildlife and flora; PRODUCE / SANIPES for aquatic and
+Service) for terrestrial wildlife and flora; PRODUCE for aquatic and
 marine species. They issue CITES permits and certificates.
 \item \strong{Enforcement Entities:} SUNAT (Customs), Peruvian National Police
 (DIRMEAMB), DICAPI (Coast Guard), and Environmental Prosecutors (FEMA).

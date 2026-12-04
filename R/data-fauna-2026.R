@@ -31,6 +31,10 @@
 #' 1 holoturoideo, 112 mamíferos y 32 reptiles. La fuente distingue 493
 #' registros de fauna y 84 hidrobiológicos.
 #'
+#' Es una instantánea documental, no una consulta de normativa vigente.
+#' Las categorías nacional y UICN son las consignadas por la fuente;
+#' `NA` significa dato no informado, no ausencia de amenaza o protección.
+#'
 #' Se conserva la taxonomía original, incluso cuando la columna `genero`
 #' difiere del género del nombre científico. El motor de concordancia deriva
 #' su género de `especie_nombre_cientifico`. Se retiran espacios externos y

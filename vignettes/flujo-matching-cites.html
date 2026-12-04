@@ -373,7 +373,7 @@ aplicable.</p></li>
 </ol>
 <p>El paquete <strong><code>citesperu</code></strong> provee un motor de
 concordancia taxonómica (<code>cites_match()</code>) y una función
-booleana de alta velocidad (<code>is_cites()</code>) diseñados
+booleana conservadora (<code>is_cites()</code>) diseñados
 específicamente para resolver estas problemáticas con trazabilidad
 documental. La concordancia automatizada es una ayuda para revisar
 inventarios: la determinación taxonómica y la verificación regulatoria
@@ -441,14 +441,14 @@ a través de un flujo secuencial en 6 etapas:</p>
          ├───&gt; 5. Genus match (Consulta a nivel genérico / sp.)
          │       └─ SÍ -&gt; match_type: &quot;genus&quot; (dist = 0)
          │
-         └───&gt; 6. Unmatched (Especie no incluida en CITES Perú)
+         └───&gt; 6. Unmatched (Nombre sin coincidencia en el alcance consultado)
                  └─ match_type: &quot;unmatched&quot; (is_cites: FALSE)</code></pre>
 <div id="detalle-de-cada-etapa" class="section level3">
 <h3>Detalle de cada etapa:</h3>
 <ol style="list-style-type: decimal">
 <li><strong>Direct Match (<code>exact</code>):</strong> Coincidencia
-estricta O(1) con un nombre CITES aceptado. Se asigna de inmediato el
-Apéndice, estatus legal y taxonomía correspondiente.</li>
+exacta con un nombre CITES aceptado. Se asigna de inmediato el Apéndice,
+estatus legal y taxonomía correspondiente.</li>
 <li><strong>Synonym Match (<code>synonym</code>):</strong> Si el nombre
 no coincide con un nombre aceptado, se busca en la base de sinónimos
 oficiales del MINAM. Al encontrar coincidencia, se identifica el
@@ -608,21 +608,55 @@ específicos:</p>
 </div>
 <div id="consultar-ediciones-históricas-edition" class="section level3">
 <h3>Consultar ediciones históricas (<code>edition</code>)</h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Consultar la edición 2018</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">cites_match</span>(<span class="st">&quot;Tremarctos ornatus&quot;</span>, <span class="at">edition =</span> <span class="st">&quot;2018&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;input_name&quot;</span>, <span class="st">&quot;apendice&quot;</span>)]</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 2</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;   input_name         apendice</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;              &lt;chr&gt;   </span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 1 Tremarctos ornatus I</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co"># La edición 2019 también conserva su procedencia</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="fu">cites_match</span>(<span class="st">&quot;Tremarctos ornatus&quot;</span>, <span class="at">edition =</span> <span class="st">&quot;2019&quot;</span>)[, <span class="fu">c</span>(</span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>  <span class="st">&quot;input_name&quot;</span>, <span class="st">&quot;apendice&quot;</span>, <span class="st">&quot;edition_used&quot;</span>, <span class="st">&quot;source_dataset&quot;</span>, <span class="st">&quot;source_row_id&quot;</span></span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>)]</span>
-<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
-<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;   input_name         apendice edition_used source_dataset        source_row_id</span></span>
-<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;              &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;                 &lt;chr&gt;        </span></span>
-<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; 1 Tremarctos ornatus I        2019         cites_fauna_peru_2019 374</span></span></code></pre></div>
+<p><code>latest</code> usa fauna 2026 y flora 2018 en esta versión; no
+descarga novedades. Para reproducir resultados, fija la edición y
+conserva la versión del paquete. <code>all</code> devuelve una fila por
+entrada y mantiene la prioridad de etapas: una coincidencia exacta
+histórica precede a un sinónimo de 2026. No representa el historial
+completo de cambios.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>campos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;input_name&quot;</span>, <span class="st">&quot;accepted_name&quot;</span>, <span class="st">&quot;match_type&quot;</span>, <span class="st">&quot;apendice&quot;</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>            <span class="st">&quot;edition_used&quot;</span>, <span class="st">&quot;source_dataset&quot;</span>, <span class="st">&quot;source_row_id&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">cites_match</span>(<span class="st">&quot;Accipiter bicolor&quot;</span>, <span class="at">edition =</span> <span class="st">&quot;2023&quot;</span>)[, campos]</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 7</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;   input_name       accepted_name match_type apendice edition_used source_dataset</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;            &lt;chr&gt;         &lt;chr&gt;      &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;         </span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 1 Accipiter bicol… Accipiter bi… exact      II       2023         cites_fauna_p…</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: source_row_id &lt;chr&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="fu">cites_match</span>(<span class="st">&quot;Accipiter bicolor&quot;</span>, <span class="at">edition =</span> <span class="st">&quot;2026&quot;</span>)[, campos]</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 7</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt;   input_name       accepted_name match_type apendice edition_used source_dataset</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;            &lt;chr&gt;         &lt;chr&gt;      &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;         </span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; 1 Accipiter bicol… Astur bicolor synonym    II       2026         cites_fauna_p…</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: source_row_id &lt;chr&gt;</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co"># La flora no forma parte de la edición 2026.</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="fu">cites_match</span>(<span class="st">&quot;Cedrela odorata&quot;</span>, <span class="at">taxon =</span> <span class="st">&quot;flora&quot;</span>, <span class="at">edition =</span> <span class="st">&quot;2018&quot;</span>)[, campos]</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 7</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt;   input_name      accepted_name  match_type apendice edition_used source_dataset</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt;      &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;         </span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; 1 Cedrela odorata Cedrela odora… exact      III      2018         cites_flora_p…</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: source_row_id &lt;chr&gt;</span></span></code></pre></div>
+<p><code>is_cites()</code> devuelve <code>NA</code> para entradas
+ausentes o vacías. Devuelve <code>FALSE</code> para coincidencias
+inciertas y nombres sin coincidencia; esto no demuestra que una especie
+carezca de protección legal.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">is_cites</span>(<span class="fu">c</span>(<span class="st">&quot;Astur bicolor&quot;</span>, <span class="st">&quot;Touit sp.&quot;</span>, <span class="st">&quot;Tremarctos ornatu&quot;</span>, <span class="cn">NA</span>, <span class="st">&quot;&quot;</span>),</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>         <span class="at">edition =</span> <span class="st">&quot;2026&quot;</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE FALSE    NA    NA</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Consultar la edición 2018</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">cites_match</span>(<span class="st">&quot;Tremarctos ornatus&quot;</span>, <span class="at">edition =</span> <span class="st">&quot;2018&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;input_name&quot;</span>, <span class="st">&quot;apendice&quot;</span>)]</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 2</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt;   input_name         apendice</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;              &lt;chr&gt;   </span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 1 Tremarctos ornatus I</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co"># La edición 2019 también conserva su procedencia</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="fu">cites_match</span>(<span class="st">&quot;Tremarctos ornatus&quot;</span>, <span class="at">edition =</span> <span class="st">&quot;2019&quot;</span>)[, <span class="fu">c</span>(</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>  <span class="st">&quot;input_name&quot;</span>, <span class="st">&quot;apendice&quot;</span>, <span class="st">&quot;edition_used&quot;</span>, <span class="st">&quot;source_dataset&quot;</span>, <span class="st">&quot;source_row_id&quot;</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>)]</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;   input_name         apendice edition_used source_dataset        source_row_id</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;              &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;                 &lt;chr&gt;        </span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; 1 Tremarctos ornatus I        2019         cites_fauna_peru_2019 374</span></span></code></pre></div>
 <hr />
 </div>
 </div>
@@ -630,35 +664,38 @@ específicos:</p>
 <h2>6. Integración en Flujos de Limpieza de Datos con
 <code>dplyr</code></h2>
 <p>En proyectos reales los datos suelen presentarse en tablas:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>inventario <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">codigo_muestra =</span> <span class="fu">c</span>(<span class="st">&quot;M-01&quot;</span>, <span class="st">&quot;M-02&quot;</span>, <span class="st">&quot;M-03&quot;</span>, <span class="st">&quot;M-04&quot;</span>),</span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">nombre_declarado =</span> <span class="fu">c</span>(<span class="st">&quot;Tremarctos ornatus&quot;</span>, <span class="st">&quot;Epipedobates femoralis&quot;</span>, <span class="st">&quot;Cedrela odoratus&quot;</span>, <span class="st">&quot;Zea mays&quot;</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>)</span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co"># Evaluación con cites_match()</span></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>eval_cites <span class="ot">&lt;-</span> <span class="fu">cites_match</span>(inventario<span class="sc">$</span>nombre_declarado)</span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co"># Integrar resultados al inventario</span></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>inventario_validado <span class="ot">&lt;-</span> <span class="fu">bind_cols</span>(</span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>  inventario,</span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>  eval_cites <span class="sc">%&gt;%</span> <span class="fu">select</span>(</span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>    <span class="at">cites_aceptado =</span> accepted_name,</span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>    apendice,</span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a>    <span class="at">tipo_match =</span> match_type,</span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>    <span class="at">es_cites =</span> is_cites</span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>  )</span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>)</span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a></span>
-<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>inventario_validado</span>
-<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 6</span></span>
-<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt;   codigo_muestra nombre_declarado    cites_aceptado apendice tipo_match es_cites</span></span>
-<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;          &lt;chr&gt;               &lt;chr&gt;          &lt;chr&gt;    &lt;chr&gt;      &lt;lgl&gt;   </span></span>
-<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; 1 M-01           Tremarctos ornatus  Tremarctos or… I        exact      TRUE    </span></span>
-<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; 2 M-02           Epipedobates femor… Allobates fem… II       synonym    TRUE    </span></span>
-<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; 3 M-03           Cedrela odoratus    Cedrela odora… III      suffix     TRUE    </span></span>
-<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; 4 M-04           Zea mays            &lt;NA&gt;           &lt;NA&gt;     unmatched  FALSE</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>inventario <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">codigo_muestra =</span> <span class="fu">c</span>(<span class="st">&quot;M-01&quot;</span>, <span class="st">&quot;M-02&quot;</span>, <span class="st">&quot;M-03&quot;</span>, <span class="st">&quot;M-04&quot;</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="at">nombre_declarado =</span> <span class="fu">c</span>(<span class="st">&quot;Tremarctos ornatus&quot;</span>, <span class="st">&quot;Epipedobates femoralis&quot;</span>, <span class="st">&quot;Cedrela odoratus&quot;</span>, <span class="st">&quot;Zea mays&quot;</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>)</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co"># Evaluación con cites_match()</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>eval_cites <span class="ot">&lt;-</span> <span class="fu">cites_match</span>(inventario<span class="sc">$</span>nombre_declarado)</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co"># Integrar resultados al inventario</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>inventario_validado <span class="ot">&lt;-</span> <span class="fu">bind_cols</span>(</span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>  inventario,</span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>  eval_cites <span class="sc">%&gt;%</span> <span class="fu">select</span>(</span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a>    <span class="at">cites_aceptado =</span> accepted_name,</span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>    apendice,</span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>    <span class="at">tipo_match =</span> match_type,</span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>    match_assessment, edition_used, source_dataset, source_row_id,</span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a>    <span class="at">es_cites =</span> is_cites</span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a>  )</span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a>)</span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a>inventario_validado</span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 10</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co">#&gt;   codigo_muestra nombre_declarado       cites_aceptado      apendice tipo_match</span></span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;          &lt;chr&gt;                  &lt;chr&gt;               &lt;chr&gt;    &lt;chr&gt;     </span></span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="co">#&gt; 1 M-01           Tremarctos ornatus     Tremarctos ornatus  I        exact     </span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co">#&gt; 2 M-02           Epipedobates femoralis Allobates femoralis II       synonym   </span></span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a><span class="co">#&gt; 3 M-03           Cedrela odoratus       Cedrela odorata     III      suffix    </span></span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a><span class="co">#&gt; 4 M-04           Zea mays               &lt;NA&gt;                &lt;NA&gt;     unmatched </span></span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a><span class="co">#&gt; # ℹ 5 more variables: match_assessment &lt;chr&gt;, edition_used &lt;chr&gt;,</span></span>
+<span id="cb8-32"><a href="#cb8-32" tabindex="-1"></a><span class="co">#&gt; #   source_dataset &lt;chr&gt;, source_row_id &lt;chr&gt;, es_cites &lt;lgl&gt;</span></span></code></pre></div>
 <hr />
 </div>
 <div id="conclusión" class="section level2">

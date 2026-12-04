@@ -10,14 +10,24 @@
 #'   una columna de nombres taxonómicos.
 #' @param taxon Subconjunto de evaluación: \code{"all"} (fauna y flora, por defecto),
 #'   \code{"fauna"} o \code{"flora"}.
-#' @param edition Edición del listado oficial a consultar (\code{"latest"} por defecto).
+#' @param edition Edición del listado: `"latest"` (fauna 2026 y flora 2018),
+#'   `"all"`, `"2026"`, `"2023"`, `"2019"` o `"2018"`.
+#'   Las ediciones 2019, 2023 y 2026 contienen solo fauna.
+#'   Véase [cites_match()] para la prioridad entre ediciones.
 #' @param allow_synonyms Si es \code{TRUE} (por defecto), considera válidos los sinónimos
 #'   oficiales registrados en los documentos del MINAM.
 #'
 #' @return Un vector lógico (\code{TRUE}, \code{FALSE} o \code{NA}) con la misma longitud
-#'   que \code{splist}.
+#'   que el vector de nombres (o tantas posiciones como filas de la tabla).
+#'   `NA` indica una entrada ausente, vacía o compuesta solo de espacios.
+#'   `FALSE` incluye nombres no encontrados y coincidencias que requieren
+#'   validación; no implica ausencia de protección legal.
 #'
 #' @examples
+#' # Entradas inciertas y ausentes
+#' is_cites(c("Astur bicolor", "Touit sp.", "Tremarctos ornatu", NA, ""),
+#'          edition = "2026")
+#'
 #' # Consulta vectorizada simple
 #' is_cites(c(
 #'   "Tremarctos ornatus",
